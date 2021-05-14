@@ -1,10 +1,10 @@
-* Server Admin for Thulium
+*** Server Admin for Thulium
 
-* Coding and Programming
+*** Coding and Programming
 
-* Tech Notes and Configs
+*** Tech Notes and Configs
 
-* Cheat Sheets
+*** Cheat Sheets
 
-* Uncategorized
+*** Uncategorized
 - [[Packing checklist|packing-checklist]]
