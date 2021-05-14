@@ -1,1 +1,3 @@
-Welcome to the ionathanch.github.io wiki!
+Welcome to ionchypedia!
+
+Content is currently being migrated from https://wiki.ionathan.ch.
