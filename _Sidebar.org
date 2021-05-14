@@ -1,10 +1,22 @@
 *** Server Admin for Thulium
+- [[Static IP address|static-ip-address]]
+- [[New machine SSH|new-machine-ssh]]
+- [[Docker and NginX|docker-and-nginx]]
+- [[Maintenance|maintenance]]
 
 *** Coding and Programming
+- [[Tips on developing Coq|tips-on-developing-coq]]
+- [[LaTeX fixes for arXiv|latex-fixes-for-arxiv]]
+- [[Miscellaneous|miscellaneous]]
 
 *** Tech Notes and Configs
+- [[Linux dotfiles|linux-dotfiles]]
+- [[Display managers|display-managers]]
 
 *** Cheat Sheets
+- [[Arch package managers|arch-package-managers]]
+- [[i3 keybindings|i3-keybindings]]
+- [[Jekyll|jekyll]]
 
 *** Uncategorized
 - [[Packing checklist|packing-checklist]]
