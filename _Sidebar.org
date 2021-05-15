@@ -1,3 +1,5 @@
+*** [[Home|home]]
+
 *** Tech Notes and Configs
 - [[Server maintenance|server-maintenance]]
 - [[Linux dotfiles and configs|linux-dotfiles-and-configs]]
