@@ -1,0 +1,27 @@
+** ~.vimrc~
+
+Use [[https://github.com/tpope/vim-sensible][sensible.vim]] with the following additions:
+
+#+BEGIN_SRC vim
+colorscheme peachpuff " desert, slate are nice too
+set shiftwidth=2      " 2-space tabs (reindenting)
+set tabstop=2         " 2-space tabs (viewing)
+set softtabstop=2     " 2-space tabs (editing)
+set expandtab         " tabs -> spaces
+set number            " line numbers
+set hlsearch          " highlight search matches
+set smartcase         " being smart about cases during searching
+set mouse=a           " click to place cursor
+
+" Map register "+ to system secondary clipboard
+" and set Ctrl-c/Ctrl-x as copy/cut
+" N.B. Pasting will still require Ctrl-Shift-V
+set clipboard=unnamedplus
+vmap <C-C> "+y
+vmap <C-X> "+d
+
+" :W sudo-saves the file
+" (useful for handling the permission-denied error)
+" https://github.com/amix/vimrc/blob/master/vimrcs/basic.vim
+command! W execute 'w !sudo tee % > /dev/null' <bar> edit!
+#+END_SRC
