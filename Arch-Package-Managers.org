@@ -2,20 +2,20 @@
 
 | Command                        | Description                                                   |
 |--------------------------------+---------------------------------------------------------------|
-| =pacman -Syu [package]=        | Sync, refresh, upgrade, install                               |
-| =pacman -Rsu [package]=        | Remove recursively unneeded package                           |
-| =pacman -Qs [string]=          | Search local database                                         |
-| =pacman -Ss [string]=          | Search sync database                                          |
-| =pacman -Qett=                 | List explicitly-installed, non-dependency packages            |
-| =pacman -Qttdq | pacman -Rs -= | Remove recursively all (optional) orphan dependencies quietly |
+| ~pacman -Syu [package]~        | Sync, refresh, upgrade, install                               |
+| ~pacman -Rsu [package]~        | Remove recursively unneeded package                           |
+| ~pacman -Qs [string]~          | Search local database                                         |
+| ~pacman -Ss [string]~          | Search sync database                                          |
+| ~pacman -Qett~                 | List explicitly-installed, non-dependency packages            |
+| ~pacman -Qttdq | pacman -Rs -~ | Remove recursively all (optional) orphan dependencies quietly |
 
 ** Pamac
 
 | Command                      | Description                                            |
 |------------------------------+--------------------------------------------------------|
-| =pamac search (-a) [string]= | Search Manjaro repo (and AUR)                          |
-| =pamac install [package]=    | Install package from Manjaro repo                      |
-| =pamac build [package]=      | Install package from AUR                               |
-| =pamac upgrade (-a)=         | Upgrade packages installed from Manjaro repo (and AUR) |
-| =pamac remove [package]=     | Uninstall package                                      |
-| =pamac remove -o=            | Uninstall orphaned packages                            |
+| ~pamac search (-a) [string]~ | Search Manjaro repo (and AUR)                          |
+| ~pamac install [package]~    | Install package from Manjaro repo                      |
+| ~pamac build [package]~      | Install package from AUR                               |
+| ~pamac upgrade (-a)~         | Upgrade packages installed from Manjaro repo (and AUR) |
+| ~pamac remove [package]~     | Uninstall package                                      |
+| ~pamac remove -o~            | Uninstall orphaned packages                            |
