@@ -92,7 +92,50 @@ $ make report PRINT_LOGS=1        # print test failures
 
 ** Plugins
 
+#+BEGIN_SRC sh
+$ ./configure -profile devel             # make sure *.cma files will be built
+$ make byte
+$ bin/coqtop.byte
+> Declare ML Module "example_plugin".  # load plugin
+#+END_SRC
 
+*** ~plugins/example/example.mlg~
+
+#+BEGIN_SRC ocaml
+{
+open Example
+...
+}
+
+DECLARE PLUGIN "example_plugin"
+
+VERNAC COMMAND EXTEND CommandName CLASSIFIED AS SIDEFF
+| [ "Set" "Flag" ] -> { set_flag true }
+END
+
+VERNAC COMMAND EXTEND CommandName CLASSIFIED AS QUERY
+| [ "Print" "Stuff" ] -> { print_stuff () }
+END
+#+END_SRC
+
+*** ~plugins/example/example.ml(i)~
+
+#+BEGIN_SRC ocaml
+let set_flag b = ...
+let print_stuff () = ...
+#+END_SRC
+
+#+BEGIN_SRC ocaml
+val set_flag b : bool -> unit
+val print_stuff : unit -> unit
+#+END_SRC
+
+*** ~plugins/example/example_plugin.mlpack~
+
+#+BEGIN_SRC ocaml
+Example
+G_example
+#+END_SRC
 
 ** Relevant modules for typing
 
