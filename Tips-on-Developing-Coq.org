@@ -1,0 +1,13 @@
+See also the [[https://github.com/coq/coq/wiki/DevelopmentTutorial][development tutorial]], [[https://github.com/coq/coq/blob/master/dev/doc/INSTALL.make.md][Make installation instructions]], [[https://github.com/coq/coq/blob/master/dev/doc/style.txt][style guide]], [[https://github.com/coq/coq/blob/master/dev/doc/coq-src-description.txt][Coq source description]], and [[https://github.com/coq/coq/tree/master/dev][other development resources]].
+
+** Setup
+
+** Debugging
+
+** Unit tests
+
+** Plugins
+
+** Relevant modules for typing
+
+** Other
