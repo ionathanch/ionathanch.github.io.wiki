@@ -1,0 +1,9 @@
+** Writing control characters
+To copy character =0x0n=:
+- Powershell: ~​"($[char]n)" | clip~
+- Unix shell: ~echo -e "\xn" | xclip -selection clipboard~
+On Linux: ~Ctrl-Shift-u n~
+
+** Displaying Unicode in Windows terminals
+Run ~chcp.com 65001~
+(see [[https://ss64.com/nt/chcp.html][here]] for details).
