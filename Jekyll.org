@@ -109,7 +109,7 @@ Insert the following in a post or page.
 
 #+BEGIN_SRC tsx
 {% include image.html
-           img="local-path-to/image.png"
+           img="relative-path-to/image.png"
            title="tooltip on hover"
            caption="caption below image"
            url="https://example.com/" %}
