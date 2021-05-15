@@ -1,0 +1,86 @@
+** General
+
+| Task                            | Command |
+|---------------------------------+---------|
+| Update DDNS record (Namecheap)  | ~curl "https://dynamicdns.park-your-domain.com/update?host=@&domain=<DOMAIN>&password=<PASSWD>"​~ |
+| Enable available site (NginX)   | ~sudo ln -s /etc/nginx/sites-available/<CONFIG> /etc/nginx/sites-enabled/<CONFIG>~ |
+| Reload/restart NginX            | ~sudo systemctl reload/restart nginx~ |
+| List SSL certificates            | ~sudo certbot certificates~ |
+| Append domain to SSL certificate | ~sudo certbot --nginx --expand -d <OLD DOMAINS>,<NEW DOMAINS>~ |
+
+See [[https://certbot.eff.org/docs/using.html][more Certbot commands]] and [[https://github.com/ionathanch/sites-available/blob/master/README.md][NginX templates]].
+
+** UFW (Uncomplicated Firewall)
+
+#+BEGIN_SRC sh
+$ sudo ufw app list
+Available applications:
+  OpenSSH
+  ...
+$ sudo ufw allow "OpenSSH"   # add listed application
+$ sudo ufw allow <PORT>/tcp  # add TCP <PORT>
+$ sudo ufw allow <PORT>/udp  # add UDP <PORT>
+$ sudo ufw reload            # enable new rules
+$ sudo ufw status
+Status: active
+To     Action    From
+---    ------    ----
+...    ...       ...
+#+END_SRC
+
+** Docker
+
+| Task                            | Command |
+|---------------------------------+---------|
+| Renew SSL certificate            | ~sudo certbot renew~ |
+| Login to Docker container shell | ~docker exec -it <CONTAINER NAME> sh~ |
+| Copy files to Docker container   | ~docker cp <HOST PATH> <CONTAINER NAME>:<CONTAINER PATH>~ |
+| Force recreate container        | ~docker up --force-recreate -d~ |
+
+See [[https://docs.docker.com/engine/reference/commandline/][Docker CLI docs]] for more commands and this [[https://github.com/ionathanch/docker-compose/blob/master/README.md][Docker Compose template]].
+
+*** Updating images
+
+For Gitea, remember to update configs, templates, and locales if needed. TTRSS does not need manual updating.
+
+#+BEGIN_SRC sh
+$ docker pull <IMAGE>
+$ docker compose up -d
+$ docker image prune
+#+END_SRC
+
+** Nextcloud
+
+| Task | Action |
+|------+--------|
+| HTTPS for reverse proxy | Add ~​'overwriteprotocol' \=> 'https'​~ in ~config/config.php~ |
+| Run OCC command         | ~docker exec -u www-data nextcloud php occ <COMMAND>~      |
+
+*** Manually removing file locks, bruteforce attempts, and file caches
+
+#+BEGIN_SRC sql
+$ sudo su
+$ sqlite3 data/owncloud.db
+sqlite> DELETE FROM oc_file_locks WHERE lock=-1;
+sqlite> DELETE FROM oc_bruteforce_attempts WHERE ip ="<IP ADDRESS>";
+sqlite> SELECT fileid FROM oc_filecache WHERE storage=2 AND path LIKE '%<FILENAME>%';
+sqlite> DELETE FROM oc_filecache WHERE fileid=<FILEID>;
+sqlite> .quit
+$ exit
+#+END_SRC
+
+** Gitea
+
+See docs on [[https://docs.gitea.io/en-us/customizing-gitea/][customizations]] and [[https://docs.gitea.io/en-us/config-cheat-sheet/][configurations]] for details.
+
+| Modification   | Location |
+|----------------+----------|
+| Configurations | ~$GITEA/config/app.ini~ (see [[https://github.com/go-gitea/gitea/blob/main/custom/conf/app.example.ini][example]]) |
+| Templates      | ~$GITEA/templates/**/*.tmpl~ (see [[https://github.com/go-gitea/gitea/tree/main/templates][templates]]) |
+| Localizations  | ~$GITEA/options/locale/local_*.ini~ (see [[https://github.com/go-gitea/gitea/tree/main/options/locale][locales]]) |
+| CSS styling    | ~$GITEA/public/css/*.css~ (see [[https://github.com/go-gitea/gitea/tree/main/web_src/less][LESS]] for source) |
+
+** TTRSS
+
+Configurations can be found inside the Docker container at ~/var/www/ttrss/config.php~.
+
