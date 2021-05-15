@@ -25,7 +25,7 @@ sidebar_link: true
 ---
 #+END_SRC
 
-If =long_title= is set, it is displayed on the actual post page when the following is in =_layouts/page.html=:
+If ~long_title~ is set, it is displayed on the actual post page when the following is in ~_layouts/page.html~:
 
 #+BEGIN_SRC html
 ---
@@ -48,7 +48,7 @@ layout: default
 
 *** Defaults
 
-These are set in =_config.yml=.
+These are set in ~_config.yml~.
 
 #+BEGIN_SRC yaml
 defaults:
@@ -67,7 +67,7 @@ defaults:
 
 From [[https://superdevresources.com/image-caption-jekyll/]].
 
-*** =_includes/image.html=
+*** ~_includes/image.html~
 
 #+BEGIN_SRC html
 <div class="image-wrapper" >
@@ -87,7 +87,7 @@ From [[https://superdevresources.com/image-caption-jekyll/]].
 </div>
 #+END_SRC
 
-*** =_sass/images.scss=
+*** ~_sass/images.scss~
 
 #+BEGIN_SRC scss
 @import "my-theme";
