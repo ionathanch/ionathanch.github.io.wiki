@@ -1,6 +1,6 @@
 *** Tech Notes and Configs
 - [[Server maintenance|server-maintenance]]
-- [[Linux dotfiles|linux-dotfiles]]
+- [[Linux dotfiles and configs|linux-dotfiles-and-configs]]
 - [[Display managers|display-managers]]
 
 *** Coding and Programming
