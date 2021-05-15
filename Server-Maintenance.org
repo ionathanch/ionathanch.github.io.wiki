@@ -8,6 +8,7 @@
 | List SSL certificates            | ~sudo certbot certificates~ |
 | Append domain to SSL certificate | ~sudo certbot --nginx --expand -d <OLD DOMAINS>,<NEW DOMAINS>~ |
 | Copy file via SSH                | ~scp <FILE PATH> <USER>@<REMOTE>:<DEST PATH>~ |
+| Copy files, preserving all       | ~rsync -avP~ |
 
 See [[https://certbot.eff.org/docs/using.html][more Certbot commands]] and [[https://github.com/ionathanch/sites-available/blob/master/README.md][NginX templates]].
 
@@ -76,6 +77,14 @@ To     Action    From
 
 See [[https://docs.docker.com/engine/reference/commandline/][Docker CLI docs]] for more commands and this [[https://github.com/ionathanch/docker-compose/blob/master/README.md][Docker Compose template]].
 
+*** Installation
+
+#+BEGIN_SRC sh
+$ sudo apt install docker.io docker-compose
+$ sudo gpasswd -a <USER> docker  # add user to the Docker group to use without sudo
+$ newgrp docker                  # log in to Docker group
+#+END_SRC
+
 *** Updating images
 
 For Gitea, remember to update configs, templates, and locales if needed. TTRSS does not need manual updating.
@@ -86,12 +95,46 @@ $ docker compose up -d
 $ docker image prune
 #+END_SRC
 
+** Borg
+
+*** Initialization
+
+#+BEGIN_SRC sh
+$ sudo borg init --encryption keyfile <REPO PATH>  # keyfile stored in `/root/.config/borg`
+#+END_SRC
+
+*** Backups
+
+Create the following cron script at ~/etc/cron.hourly/borg-backup~ (~sudo chmod +x <SCRIPT>~ to make it executable):
+
+#+BEGIN_SRC sh
+#!/bin/sh
+borg create --exclude-from <EXCLUDES PATH> <REPO PATH>::{now:%Y-%m-%dT%H:%M:%S} <SRC PATH>
+#+END_SRC
+
+Use to make it executable and ~sudo borg list <REPO PATH>~ to check backups. See [[https://borgbackup.readthedocs.io/en/stable/usage/help.html#borg-help-patterns][here]] for exclusion patterns and [[https://borgbackup.readthedocs.io/en/stable/usage/help.html#borg-help-placeholders][here]] for backup name substitutions.
+
+*** Pruning
+
+Create the following cron script at ~/etc/cron.daily/borg-prune~ (again, ~sudo chmod +x <SCRIPT>~):
+
+#+BEGIN_SRC sh
+#!/bin/sh
+# keeps last 24 hourly backups, last 7 daily backups, last 2 weekly backups
+borg prune -H 24 -d 7 -w 2 <REPO PATH>
+#+END_SRC
+
+*** Restoring
+
+Use [[https://borgbackup.readthedocs.io/en/stable/usage/mount.html][ ~borg mount~ ]] to access files and ~rsync -avP~ to copy them.
+
 ** Nextcloud
 
 | Task | Action |
 |------+--------|
-| HTTPS for reverse proxy | Add ~​'overwriteprotocol' \=> 'https'​~ in ~config/config.php~ |
-| Run OCC command         | ~docker exec -u www-data nextcloud php occ <COMMAND>~      |
+| HTTPS for reverse proxy  | Add ~​'overwriteprotocol' \=> 'https'​~ in ~config/config.php~ |
+| Run OCC command          | ~docker exec -u www-data nextcloud php occ <COMMAND>~      |
+| Add background cron jobs | ~sudo crontab -u root -e~, add ~*/5 * * * * docker exec -u www-data nextcloud php cron.php~ |
 
 *** Manually removing file locks, bruteforce attempts, and file caches
 
@@ -120,4 +163,3 @@ See docs on [[https://docs.gitea.io/en-us/customizing-gitea/][customizations]] a
 ** TTRSS
 
 Configurations can be found inside the Docker container at ~/var/www/ttrss/config.php~.
-
