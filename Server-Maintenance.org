@@ -162,4 +162,8 @@ See docs on [[https://docs.gitea.io/en-us/customizing-gitea/][customizations]] a
 
 ** TTRSS
 
-Configurations can be found inside the Docker container at ~/var/www/ttrss/config.php~.
+| Data    | Location |
+|---------+----------|
+| Configs | ~/var/www/ttrss/config.php~ (in Docker container)                          |
+| Feeds   | ~https://rss.ionathan.ch/opml.php?op=publish&key=<SECRET KEY>~           |
+| Prefs   | =Preferences → Feeds → Export OPML= (checking =Include tt-rss settings=) |
