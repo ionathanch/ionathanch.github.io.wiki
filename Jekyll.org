@@ -1,0 +1,122 @@
+** Front matter
+
+*** Post template
+
+#+BEGIN_SRC yaml
+---
+layout: post
+title: "Post Template"
+excerpt_separator: "<!--more-->"
+tags:
+  - post
+categories:
+  - templates
+---
+#+END_SRC
+
+*** Page template
+
+#+BEGIN_SRC yaml
+---
+layout: page
+title: "Page Template"
+long_title: "Page Template with Long Title"
+sidebar_link: true
+---
+#+END_SRC
+
+If =long_title= is set, it is displayed on the actual post page when the following is in =_layouts/page.html=:
+
+#+BEGIN_SRC html
+---
+layout: default
+---
+
+<header>
+  <h1 class="page-title">
+    {% if page.long_title %}
+      {{ page.long_title }}
+    {% else %}
+      {{ page.title }}
+    {% endif %}
+  </h1>
+</header>
+<div class="content">
+    {{ content }}
+</div>
+#+END_SRC
+
+*** Defaults
+
+These are set in =_config.yml=.
+
+#+BEGIN_SRC yaml
+defaults:
+  -
+    scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "default"
+      comments: false
+      permalink: "url"
+      published: true
+#+END_SRC
+
+** Images
+
+From [[https://superdevresources.com/image-caption-jekyll/]].
+
+*** =_includes/image.html=
+
+#+BEGIN_SRC html
+<div class="image-wrapper" >
+  {% if include.url %}
+  <a href="{{ include.url }}" title="{{ include.title }}" target="_blank">
+  {% endif %}
+
+    <img src="{{ site.url }}/{{ include.img }}" alt="{{ include.title }}"/>
+
+  {% if include.url %}
+  </a>
+  {% endif %}
+
+  {% if include.caption %}
+    <p class="image-caption">{{ include.caption }}</p>
+  {% endif %}
+</div>
+#+END_SRC
+
+*** =_sass/images.scss=
+
+#+BEGIN_SRC scss
+@import "my-theme";
+
+.image-wrapper {
+  text-align: center;
+
+  .image-caption {
+    color: $my-grey;
+    margin-top: 0;
+    font-size: 85%;
+  }
+}
+#+END_SRC
+
+*** Adding an image
+
+Insert the following in a post or page.
+
+#+BEGIN_SRC tsx
+{% include image.html
+           img="local-path-to/image.png"
+           title="tooltip on hover"
+           caption="caption below image"
+           url="https://example.com/" %}
+#+END_SRC
+
+** Hyperlinking to a post
+
+#+BEGIN_SRC markdown
+[link text]({{ site.baseurl }}{% post_url yyyy-mm-dd-post-file-name %})
+#+END_SRC
