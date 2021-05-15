@@ -1,7 +1,5 @@
 *** Server Admin for Thulium
-- [[Static IP address|static-ip-address]]
 - [[New machine SSH|new-machine-ssh]]
-- [[Docker and NginX|docker-and-nginx]]
 - [[Maintenance|maintenance]]
 
 *** Coding and Programming
