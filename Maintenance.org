@@ -7,6 +7,7 @@
 | Reload/restart NginX            | ~sudo systemctl reload/restart nginx~ |
 | List SSL certificates            | ~sudo certbot certificates~ |
 | Append domain to SSL certificate | ~sudo certbot --nginx --expand -d <OLD DOMAINS>,<NEW DOMAINS>~ |
+| Copy file via SSH                | ~scp <FILE PATH> <USER>@<REMOTE>:<DEST PATH>~ |
 
 See [[https://certbot.eff.org/docs/using.html][more Certbot commands]] and [[https://github.com/ionathanch/sites-available/blob/master/README.md][NginX templates]].
 
@@ -55,6 +56,14 @@ To     Action    From
 ---    ------    ----
 ...    ...       ...
 #+END_SRC
+
+** SSH from a new machine
+
+1. [ /Local/ ] Generate SSH key (default RSA [[https://github.com/openssh/openssh-portable/blob/master/ssh-keygen.c#L87][3072]] bits): ~ssh-keygen~
+2. [ /Remote/ ] Temporarily enable password login in ~/etc/ssh/sshd_config~: ~PasswordAuthentication yes~
+3. [ /Remote/ ] Restart SSH server: ~sudo systemctl restart ssh~
+4. [ /Local/ ] Copy public SSH key: ~ssh-copy-id <USER>@<REMOTE>~
+5. [ /Remote/ ] Disable password login: ~PasswordAuthentication no~
 
 ** Docker
 
