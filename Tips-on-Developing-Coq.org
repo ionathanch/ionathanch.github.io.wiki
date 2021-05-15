@@ -1,12 +1,98 @@
-See also the [[https://github.com/coq/coq/wiki/DevelopmentTutorial][development tutorial]], [[https://github.com/coq/coq/blob/master/dev/doc/INSTALL.make.md][Make installation instructions]], [[https://github.com/coq/coq/blob/master/dev/doc/style.txt][style guide]], [[https://github.com/coq/coq/blob/master/dev/doc/coq-src-description.txt][Coq source description]], and [[https://github.com/coq/coq/tree/master/dev][other development resources]].
+See also:
+- [[https://github.com/coq/coq/blob/master/INSTALL.md][Installation guide]]
+- [[https://github.com/coq/coq/blob/master/dev/doc/README.md][Beginner's guide to hacking Coq]]
+- [[https://github.com/coq/coq/wiki/DevelopmentTutorial][Development tutorial]]
+- [[https://github.com/coq/coq/blob/master/dev/doc/INSTALL.make.md][Make installation instructions]]
+- [[https://github.com/coq/coq/blob/master/Makefile.dev][Developer Makefile]]
+- [[https://github.com/coq/coq/blob/master/dev/doc/debugging.md][Debugging Coq]]
+- [[https://github.com/coq/coq/blob/master/dev/doc/style.txt][Style guide]]
+- [[https://github.com/coq/coq/blob/master/dev/doc/coq-src-description.txt][Coq source description]]
+- [[https://github.com/coq/coq/tree/master/dev][Other development resources]]
 
 ** Setup
 
+For writing OCaml in VSCode, use the [[https://marketplace.visualstudio.com/items?itemName=freebroccolo.reasonml][OCaml and Reason IDE]] plugin by Darin Morrison.
+
+#+BEGIN_SRC sh
+$ sudo apt install opam                                 # OCaml package manager
+$ opam init && opam switch create ocaml-base-compiler   # OCaml compiler
+$ opam install ocamlfind zarith ounit merlin user-setup  # OCaml libraries
+$ opam user-setup install                               # configuring Merlin
+$ ./configure -profile devel -warn-error no               # local binaries, disable errorfying warnings
+$ make coqbinaries                # make native code toplevel
+$ make byte                       # make bytecode toplevel
+$ make coqocaml                   # make all OCaml code
+$ make init                       # make Init libraries
+$ make coqlib                     # make all Coq libraries
+$ make theories/<PATH>/<FILE>.vo  # make a specific library
+#+END_SRC
+
 ** Debugging
+
+*** Printing
+
+#+BEGIN_SRC ocaml
+let print_pp msg ppt =
+  let open Format in
+  let open Pp in
+  pp_with std_formatter @@ str msg ++ spc () ++ ppt ++ fnl ()
+
+let print_constr msg cstr =
+  print_pp msg (Constr.debug_print cstr)
+#+END_SRC
+
+*** From toplevel
+
+1. ~bin/coqtop~ (native code) or ~bin/coqtop.byte~ (bytecode)
+2. ~Drop.~
+3. ~#use “base_include”;;~ (basic printing) or ~#use “include”;;~ (pretty printing)
+4. ~#trace Module.function;;~
+5. ~go();;~
+6. Run Coq code in prompt; Ctrl-d to exit
+
+*** Using ~ocamldebug~
+
+1. ~dev/ocamldebug-coq bin/coqtop.byte~
+2. ~source db~ (optionally load printers)
+3. ~break @ Module 123~ to set breakpoint at line 123 in ~module.ml~
+4. ~run~, then run Coq code in prompt
+5. Useful commands (see [[https://ocaml.org/manual/debugger.html][OCaml manual]] for more:
+  - =s=: Step into function
+  - =n=: Next function
+  - =p var=: Print variable ~var~
+  - =li=: Print surrounding lines
 
 ** Unit tests
 
+*** Test template
+
+#+BEGIN_SRC ocaml
+open Utest
+
+let log_out_ch = open_log_out_ch __FILE__
+
+let test1 = mk_{eq, bool}_test "<NAME>" "<DESC>" ...
+...
+let testn = ...
+let tests = [test1;...;testn]
+
+let _ = run_tests __FILE__ log_out_ch tests
+#+END_SRC
+
+*** Running tests
+
+#+BEGIN_SRC sh
+$ make bin/coqtop bin/coqide
+$ cd test-suite
+$ make unit-tests/<DIR>/*.ml.log  # run tests in `unit-tests/<DIR>`
+$ make unit-tests/**/*.ml.log     # run all unit tests
+$ make summary                    # print list of tests that were run
+$ make report PRINT_LOGS=1        # print test failures
+#+END_SRC
+
 ** Plugins
+
+
 
 ** Relevant modules for typing
 
