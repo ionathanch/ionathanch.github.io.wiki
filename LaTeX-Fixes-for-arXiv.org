@@ -1,4 +1,3 @@
-See also:
 - [[https://export.arxiv.org/help/submit_tex][Considerations for TeX Submissions]]
 - [[https://arxiv.org/help/faq/mistakes][Common Mistakes]]
 
