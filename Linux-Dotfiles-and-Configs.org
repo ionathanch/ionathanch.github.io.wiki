@@ -116,3 +116,14 @@ extra-arguments = --log-target=syslog
   "itemUrl": "https://marketplace.visualstudio.com/items/"
 }
 #+END_SRC
+
+** Select installed programs
+
+- Applications (1): =firefox-developer-edition=, =gvim=, =code=, =okular=, =nextcloud-client=, =gnucash=, =gnumeric=, =zotero= (AUR)
+- Applications (2): =minecraft-launcher= (AUR), =steam-manjaro=, =inkscape=, =glimpse= (AUR), =zoom= (AUR), =transmission-qt=, =peek=
+- LaTeX: =texlive-most= (=-core=, =-bibtexextra=, =-latexextra=, =-fontsextra=, =-science=), =tllocalmgr-git= (AUR)
+- Peripheries: =manjaro-printer=, =system-config-printer=, =networkmanager=, =pulseaudio=, =alsaequal= (AUR), =android-file-transfer=
+- Utilities: =rsync=, =rlwrap=, =earlyoom=, =neofetch=, =smartmontools=, =lm_sensors=, =lightdm-settings=, =yay= (AUR)
+- Fonts: =adobe-source-{code, sans, serif}-pro-fonts=, =ttf-fira-code=, =noto-fonts-cjk=, =noto-fonts-emoji=, =ttf-meslo= (AUR)
+- iBus: =ibus=, =ibus-libpinyin=, =ibus-m17n=, =ibus-table-others= (AUR)
+- KDE Plasma: =plasma-desktop=, =kmix=, =kscreen=, =kimtoy=, =powerdevil=, =bluedevil=, =plasma-nm=, =spectacle=
