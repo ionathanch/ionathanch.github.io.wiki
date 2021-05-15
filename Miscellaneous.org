@@ -6,4 +6,14 @@ On Linux: ~Ctrl-Shift-u n~
 
 ** Displaying Unicode in Windows terminals
 Run ~chcp.com 65001~
-(see [[https://ss64.com/nt/chcp.html][here]] for details).
+([[https://ss64.com/nt/chcp.html][details]]).
+
+** Disabling middle-click to paste
+From [[https://unix.stackexchange.com/a/277488]]:
+1. Install ~xsel~, ~xbindkeys~, ~xdotool~
+2. In ~​~/.xbindkeysrc~, add:
+  #+BEGIN_SRC
+  "echo -n | xsel -n -i; pkill xbindkeys; xdotool click 2; xbindkeys"
+  b:2 + Release
+  #+END_SRC
+3. Add ~xbindkeys~ to ~.zprofile~ and run ~source .zprofile~
