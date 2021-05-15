@@ -25,3 +25,94 @@ vmap <C-X> "+d
 " https://github.com/amix/vimrc/blob/master/vimrcs/basic.vim
 command! W execute 'w !sudo tee % > /dev/null' <bar> edit!
 #+END_SRC
+
+** ~.zshenv~
+
+#+BEGIN_SRC zsh
+path+=("/home/jonathan/.local/bin")
+path+=("/home/jonathan/.idris2/bin")
+path+=("/opt/cisco/anyconnect/bin")
+export PATH
+
+# Tie variable LD_LIBRARY_PATH to array LD_LIBRARY_PATH with unique entries
+typeset -TU LD_LIBRARY_PATH LD_LIBRARY_PATH
+ld_library_path=('~/.idris2/lib')
+export LD_LIBRARY_PATH
+
+export EDITOR=/usr/bin/vim
+export BROWSER=/usr/bin/firefox-developer-edition
+# export IDRIS2_CG=racket
+#+END_SRC
+
+** ~.Xresources~
+
+#+BEGIN_SRC ocaml
+! set the XTerm terminal font
+XTerm*faceName:   Source Code Pro
+XTerm*faceSize:   10
+! set the URxvt terminal font
+URxvt.font:xft:   Source Code Pro:size=10
+#+END_SRC
+
+** ~.i3/config~
+
+Use ~$mod+Shift+c~ to reload.
+
+#+BEGIN_SRC sh
+bindsym $mod+q kill                                                 # close window
+# bindsym $mod+q split toggle                                       # I use $mod+h/+v anyway
+bindsym $mod+F2 exec firefox-developer-edition                      # replace Pale Moon
+bindsym $mod+Print --release exec --no-startup-id i3-scrot -s       # select area by default
+bindsym $mod+Shift+Print --release exec --no-startup-id i3-scrot -w # capture window on Shift
+focus_follows_mouse no                                              # click to focus window
+
+# audio settings
+# use `pactl list sinks short` to list sinks
+bindsym $mod+Ctrl+m exec pavucontrol
+bindsym XF86AudioMute exec "pactl set-sink-mute 0 toggle"
+
+# arrange monitors correctly on startup
+# use `xrandr -q` to list monitors
+# this should go in /etc/lightdm/lightdm.conf
+# under `display-setup-script` as well
+exec --no-startup-id xrandr --output HDMI-1 --primary --auto --left-of DVI-I-1
+
+# start IBus and Nextcloud on startup
+exec --no-startup-id ibus-daemon -drx
+exec --no-startup-id nextcloud
+
+# set natural scrolling
+# use `xinput list` to list devices
+exec --no-startup-id xinput --set-prop "Elan Touchpad" "libinput Natural Scrolling Enabled" 1
+
+# open file manager in floating mode
+for_window [class="Pcmanfm"] floating enable
+#+END_SRC
+
+** ~.i3status.conf~
+
+Use ~$mod+Shift+r~ to reload. Defaults in ~/etc/i3status.conf~. See [[https://i3wm.org/i3status/manpage.html][man page]] and [[https://strftime.org/][strftime]] for time format strings.
+
+** ~/etc/pulse/client.conf~
+
+#+BEGIN_SRC ini
+# start PulseAudio on boot
+autospawn = yes
+daemon-binary = /usr/bin/pulseaudio
+extra-arguments = --log-target=syslog
+#+END_SRC
+
+** ~/etc/pulse/default.pa~
+
+1. List devices: ~aplay -l~
+2. Test card =c=, device =d=: ~aplay -D plughw:c,d /usr/share/sounds/alsa/Noise.wav~
+3. Enable playback on card =c=, device =d=: Add ~load-module module-alsa-sink device=hw:c,d~ to ~default.pa~
+
+** ~/usr/lib/code/product.json~
+
+#+BEGIN_SRC json
+"extensionsGallery": {
+  "serviceUrl": "https://marketplace.visualstudio.com/_apis/public/gallery/",
+  "itemUrl": "https://marketplace.visualstudio.com/items/"
+}
+#+END_SRC
