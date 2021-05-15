@@ -1,7 +1,0 @@
-1. [ /Local/ ] Generate SSH key (default RSA [[https://github.com/openssh/openssh-portable/blob/master/ssh-keygen.c#L87][3072]] bits): ~ssh-keygen~
-2. [ /Remote/ ] Temporarily enable password login in ~/etc/ssh/sshd_config~: ~PasswordAuthentication yes~
-3. [ /Remote/ ] Restart SSH server: ~sudo systemctl restart ssh~
-4. [ /Local/ ] Copy public SSH key: ~ssh-copy-id username@remote.domain~
-5. [ /Remote/ ] Disable password login: ~PasswordAuthentication no~
-
-Bonus: Copy a file with ~scp ~/src.file username@remote.domain:~/dest/location~
