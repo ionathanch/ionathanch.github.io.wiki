@@ -139,4 +139,35 @@ G_example
 
 ** Relevant modules for typing
 
+*** ~Constr~
+
+- ~constr~: Main AST of Coq core ("constructions")
+- ~mk*~, ~is*~, ~dest*~: Create/test membership/destruct ~constr~
+- ~compare_head_gen_leq_with~: Subtyping and alpha equivalence of terms
+- ~constr_ord_int~: Total ordering with alpha equivalence (unrelated to subtyping)
+
+*** ~Typeops~
+
+- ~execute~: Main type inference algorithm
+- ~infer*~: Entry points to type inference
+- ~check_cast~: Entry point to subtyping (i.e. ~conv~)
+
+*** ~CClosure~
+
+- ~fconstr~: Frozen version of ~Constr.constr~ for closures
+
+*** ~Reduction~
+
+- ~eqappr~: Subtyping on ~fterm~, similar to ~Constr.compare_head_gen_leq_with~ (probably)
+
+*** Other modules
+
+- ~Term~: Contains functions for making and decomposing lambdas, products, arities
+- ~Term_typing~: Main caller of ~Typeops~ functions
+- ~Univ~: Type universes
+- ~uGraph~: Specialization of acyclic graphs to universe levels for constraint solving
+
 ** Other
+
+- If the dependencies of ~kernel/declarations.ml~ are changed, e.g. adding a new field to a variant in ~Constr.constr~, changes may be needed in ~checker/values.ml~, e.g. in ~Values.v_constr~. Failure to make the necessary changes may result in mysterious segfaults.
+- Changes to ~Constr.constr~ also need to be reflected in ~Constr.hash*~.
