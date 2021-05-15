@@ -1,15 +1,12 @@
-*** Server Admin for Thulium
-- [[New machine SSH|new-machine-ssh]]
-- [[Maintenance|maintenance]]
+*** Tech Notes and Configs
+- [[Server maintenance|server-maintenance]]
+- [[Linux dotfiles|linux-dotfiles]]
+- [[Display managers|display-managers]]
 
 *** Coding and Programming
 - [[Tips on developing Coq|tips-on-developing-coq]]
 - [[LaTeX fixes for arXiv|latex-fixes-for-arxiv]]
 - [[Miscellaneous|miscellaneous]]
-
-*** Tech Notes and Configs
-- [[Linux dotfiles|linux-dotfiles]]
-- [[Display managers|display-managers]]
 
 *** Cheat Sheets
 - [[Arch package managers|arch-package-managers]]
