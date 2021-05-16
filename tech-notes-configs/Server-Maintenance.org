@@ -1,14 +1,14 @@
 ** General
 
-| Task                            | Command |
-|---------------------------------+---------|
-| Update DDNS record (Namecheap)  | ~curl "https://dynamicdns.park-your-domain.com/update?host=@&domain=<DOMAIN>&password=<PASSWD>"​~ |
-| Enable available site (NginX)   | ~sudo ln -s /etc/nginx/sites-available/<CONFIG> /etc/nginx/sites-enabled/<CONFIG>~ |
-| Reload/restart NginX            | ~sudo systemctl reload/restart nginx~ |
-| List SSL certificates            | ~sudo certbot certificates~ |
-| Append domain to SSL certificate | ~sudo certbot --nginx --expand -d <OLD DOMAINS>,<NEW DOMAINS>~ |
-| Copy file via SSH                | ~scp <FILE PATH> <USER>@<REMOTE>:<DEST PATH>~ |
-| Copy files, preserving all       | ~rsync -avP~ |
+| Task                             | Command                                                                                          |
+|----------------------------------+--------------------------------------------------------------------------------------------------|
+| Update DDNS record (Namecheap)   | ~curl "https://dynamicdns.park-your-domain.com/update?host=@&domain=<DOMAIN>&password=<PASSWD>"​~ |
+| Enable available site (NginX)    | ~sudo ln -s /etc/nginx/sites-available/<CONFIG> /etc/nginx/sites-enabled/<CONFIG>~               |
+| Reload/restart NginX             | ~sudo systemctl reload/restart nginx~                                                            |
+| List SSL certificates            | ~sudo certbot certificates~                                                                      |
+| Append domain to SSL certificate | ~sudo certbot --nginx --expand -d <OLD DOMAINS>,<NEW DOMAINS>~                                   |
+| Copy file via SSH                | ~scp <FILE PATH> <USER>@<REMOTE>:<DEST PATH>~                                                    |
+| Copy files, preserving all       | ~rsync -avP~                                                                                     |
 
 See [[https://certbot.eff.org/docs/using.html][more Certbot commands]] and [[https://github.com/ionathanch/sites-available/blob/master/README.md][NginX templates]].
 
@@ -68,12 +68,12 @@ To     Action    From
 
 ** Docker
 
-| Task                            | Command |
-|---------------------------------+---------|
-| Renew SSL certificate            | ~sudo certbot renew~ |
-| Login to Docker container shell | ~docker exec -it <CONTAINER NAME> sh~ |
-| Copy files to Docker container   | ~docker cp <HOST PATH> <CONTAINER NAME>:<CONTAINER PATH>~ |
-| Force recreate container        | ~docker up --force-recreate -d~ |
+| Task                            | Command                                                   |
+|---------------------------------+-----------------------------------------------------------|
+| Renew SSL certificate           | ~sudo certbot renew~                                      |
+| Login to Docker container shell | ~docker exec -it <CONTAINER NAME> sh~                     |
+| Copy files to Docker container  | ~docker cp <HOST PATH> <CONTAINER NAME>:<CONTAINER PATH>~ |
+| Force recreate container        | ~docker up --force-recreate -d~                           |
 
 See [[https://docs.docker.com/engine/reference/commandline/][Docker CLI docs]] for more commands and this [[https://github.com/ionathanch/docker-compose/blob/master/README.md][Docker Compose template]].
 
@@ -130,10 +130,10 @@ Use [[https://borgbackup.readthedocs.io/en/stable/usage/mount.html][ ~borg mount
 
 ** Nextcloud
 
-| Task | Action |
-|------+--------|
-| HTTPS for reverse proxy  | Add ~​'overwriteprotocol' \=> 'https'​~ in ~config/config.php~ |
-| Run OCC command          | ~docker exec -u www-data nextcloud php occ <COMMAND>~      |
+| Task                     | Action                                                                                      |
+|--------------------------+---------------------------------------------------------------------------------------------|
+| HTTPS for reverse proxy  | Add ~​'overwriteprotocol' \=> 'https'​~ in ~config/config.php~                                |
+| Run OCC command          | ~docker exec -u www-data nextcloud php occ <COMMAND>~                                       |
 | Add background cron jobs | ~sudo crontab -u root -e~, add ~*/5 * * * * docker exec -u www-data nextcloud php cron.php~ |
 
 *** Manually removing file locks, bruteforce attempts, and file caches
@@ -153,17 +153,17 @@ $ exit
 
 See docs on [[https://docs.gitea.io/en-us/customizing-gitea/][customizations]] and [[https://docs.gitea.io/en-us/config-cheat-sheet/][configurations]] for details.
 
-| Modification   | Location |
-|----------------+----------|
+| Modification   | Location                                                                                                           |
+|----------------+--------------------------------------------------------------------------------------------------------------------|
 | Configurations | ~$GITEA/config/app.ini~ (see [[https://github.com/go-gitea/gitea/blob/main/custom/conf/app.example.ini][example]]) |
-| Templates      | ~$GITEA/templates/**/*.tmpl~ (see [[https://github.com/go-gitea/gitea/tree/main/templates][templates]]) |
-| Localizations  | ~$GITEA/options/locale/local_*.ini~ (see [[https://github.com/go-gitea/gitea/tree/main/options/locale][locales]]) |
-| CSS styling    | ~$GITEA/public/css/*.css~ (see [[https://github.com/go-gitea/gitea/tree/main/web_src/less][LESS]] for source) |
+| Templates      | ~$GITEA/templates/**/*.tmpl~ (see [[https://github.com/go-gitea/gitea/tree/main/templates][templates]])            |
+| Localizations  | ~$GITEA/options/locale/local_*.ini~ (see [[https://github.com/go-gitea/gitea/tree/main/options/locale][locales]])  |
+| CSS styling    | ~$GITEA/public/css/*.css~ (see [[https://github.com/go-gitea/gitea/tree/main/web_src/less][LESS]] for source)      |
 
 ** TTRSS
 
-| Data    | Location |
-|---------+----------|
-| Configs | ~/var/www/ttrss/config.php~ (in Docker container)                          |
+| Data    | Location                                                                 |
+|---------+--------------------------------------------------------------------------|
+| Configs | ~/var/www/ttrss/config.php~ (in Docker container)                        |
 | Feeds   | ~https://rss.ionathan.ch/opml.php?op=publish&key=<SECRET KEY>~           |
 | Prefs   | =Preferences → Feeds → Export OPML= (checking =Include tt-rss settings=) |

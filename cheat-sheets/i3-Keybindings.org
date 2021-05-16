@@ -9,12 +9,12 @@ Notation:
 ** Basics
 
 | Effect            | Command |
-|------------------+---------|
-| Terminal         | ⏎       |
+|-------------------+---------|
+| Terminal          | ⏎       |
 | Reload i3 configs | *C*     |
-| Restart i3       | *R*     |
-| Lock screen      | 9       |
-| System mode      | 0       |
+| Restart i3        | *R*     |
+| Lock screen       | 9       |
+| System mode       | 0       |
 
 ** Windowing
 
@@ -52,8 +52,8 @@ Notation:
 | Launcher       | d       |
 | Menu           | z       |
 | Audio          | ^m      |
-| Capture area   | ⎙      |
-| Capture window | *⎙*    |
+| Capture area   | ⎙       |
+| Capture window | *⎙*     |
 | Browser        | f2      |
 | File manager   | f3      |
 | Music          | f5      |
