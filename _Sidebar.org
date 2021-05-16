@@ -16,4 +16,4 @@
 - [[Jekyll|jekyll]]
 
 *** Uncategorized
-- [[Packing checklist|uncategorized/packing-checklist]]
+- [[Packing checklist|packing-checklist]]
