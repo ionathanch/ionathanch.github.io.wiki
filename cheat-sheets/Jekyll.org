@@ -47,7 +47,6 @@ Linking to another post:
 Using LaTeX with `jekyll-katex`:
 
 #+BEGIN_SRC latex
-{% raw %}
 {% katex %}
 % This is inline
 \int_{\partial \Omega} \omega = \int_{\Omega} d\omega
@@ -62,7 +61,6 @@ Using LaTeX with `jekyll-katex`:
 This is a mixed environment with inline $\LaTeX$ and `displaymath`:
 $$\int_{\partial \Omega} \omega = \int_{\Omega} d\omega$$
 {% endkatexmm %}
-{% endraw %}
 #+END_SRC
 
 Using LaTeX with server-side auto-rendering (`katex: true`):
