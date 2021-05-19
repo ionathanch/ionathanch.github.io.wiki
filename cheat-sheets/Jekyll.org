@@ -1,12 +1,16 @@
-** Front matter
+** Posts
 
-*** Post template
+Front matter:
 
 #+BEGIN_SRC yaml
 ---
 layout: post
 title: "Post Template"
+long_title: "This shows up only in the full post"
+tab_title: "This shows up in the browser table title"
 excerpt_separator: "<!--more-->"
+katex: true
+comments: false
 tags:
   - post
 categories:
@@ -14,109 +18,71 @@ categories:
 ---
 #+END_SRC
 
-*** Page template
+This part will be displayed on the blog page.
+
+#+BEGIN_SRC html
+<!--more-->
+#+END_SRC
+
+This part will be shown in the full post.
+
+Including an image:
+
+#+BEGIN_SRC html
+{% raw %}
+{% include image.html
+           img="assets/images/image.png"
+           title="title"
+           caption="caption"
+           url="https://ionathan.ch" %}
+{% endraw %}
+#+END_SRC
+
+Linking to another post:
+
+#+BEGIN_SRC markdown
+[part 2]({{ site.baseurl }}{ % post_url yyyy-mm-dd-part-1 % })
+#+END_SRC
+
+Using LaTeX with `jekyll-katex`:
+
+#+BEGIN_SRC latex
+{% raw %}
+{% katex %}
+% This is inline
+\int_{\partial \Omega} \omega = \int_{\Omega} d\omega
+{% endkatex %}
+
+{% katex display %}
+% This is on its own line
+\int_{\partial \Omega} \omega = \int_{\Omega} d\omega
+{% endkatex %}
+
+{% katexmm %}
+This is a mixed environment with inline $\LaTeX$ and `displaymath`:
+$$\int_{\partial \Omega} \omega = \int_{\Omega} d\omega$$
+{% endkatexmm %}
+{% endraw %}
+#+END_SRC
+
+Using LaTeX with server-side auto-rendering (`katex: true`):
+
+#+BEGIN_SRC latex
+This is inline $\LaTeX$, and this is also inline \\(\LaTeX\\). These are `displaymath` environments:
+\$$\int_{\partial \Omega} \omega = \int_{\Omega} d\omega\$$
+\\[\int_{\partial \Omega} \omega = \int_{\Omega} d\omega\\]
+#+END_SRC
+
+** Pages
+
+Front matter:
 
 #+BEGIN_SRC yaml
 ---
 layout: page
 title: "Page Template"
-long_title: "Page Template with Long Title"
+long_title: "Page Template with Longer Title"
+tab_title: Page Template Title in Browser Tab"
 sidebar_link: true
 ---
-#+END_SRC
-
-If ~long_title~ is set, it is displayed on the actual post page when the following is in ~_layouts/page.html~:
-
-#+BEGIN_SRC html
----
-layout: default
----
-
-<header>
-  <h1 class="page-title">
-    {% if page.long_title %}
-      {{ page.long_title }}
-    {% else %}
-      {{ page.title }}
-    {% endif %}
-  </h1>
-</header>
-<div class="content">
-    {{ content }}
-</div>
-#+END_SRC
-
-*** Defaults
-
-These are set in ~_config.yml~.
-
-#+BEGIN_SRC yaml
-defaults:
-  -
-    scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "default"
-      comments: false
-      permalink: "url"
-      published: true
-#+END_SRC
-
-** Images
-
-From [[https://superdevresources.com/image-caption-jekyll/]].
-
-*** ~_includes/image.html~
-
-#+BEGIN_SRC html
-<div class="image-wrapper" >
-  {% if include.url %}
-  <a href="{{ include.url }}" title="{{ include.title }}" target="_blank">
-  {% endif %}
-
-    <img src="{{ site.url }}/{{ include.img }}" alt="{{ include.title }}"/>
-
-  {% if include.url %}
-  </a>
-  {% endif %}
-
-  {% if include.caption %}
-    <p class="image-caption">{{ include.caption }}</p>
-  {% endif %}
-</div>
-#+END_SRC
-
-*** ~_sass/images.scss~
-
-#+BEGIN_SRC scss
-@import "my-theme";
-
-.image-wrapper {
-  text-align: center;
-
-  .image-caption {
-    color: $my-grey;
-    margin-top: 0;
-    font-size: 85%;
-  }
-}
-#+END_SRC
-
-*** Adding an image
-
-Insert the following in a post or page.
-
-#+BEGIN_SRC tsx
-{% include image.html
-           img="relative-path-to/image.png"
-           title="tooltip on hover"
-           caption="caption below image"
-           url="https://example.com/" %}
-#+END_SRC
-
-** Hyperlinking to a post
-
-#+BEGIN_SRC markdown
-[link text]({{ site.baseurl }}{% post_url yyyy-mm-dd-post-file-name %})
 #+END_SRC
