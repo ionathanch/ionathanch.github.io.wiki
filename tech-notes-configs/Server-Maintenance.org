@@ -7,6 +7,7 @@
 | Reload/restart NginX             | ~sudo systemctl reload/restart nginx~                                                            |
 | List SSL certificates            | ~sudo certbot certificates~                                                                      |
 | Append domain to SSL certificate | ~sudo certbot --nginx --expand -d <OLD DOMAINS>,<NEW DOMAINS>~                                   |
+| Renew SSL certificate            | ~sudo certbot renew~                                                                             |
 | Copy file via SSH                | ~scp <FILE PATH> <USER>@<REMOTE>:<DEST PATH>~                                                    |
 | Copy files, preserving all       | ~rsync -avP~                                                                                     |
 
@@ -70,7 +71,6 @@ To     Action    From
 
 | Task                            | Command                                                   |
 |---------------------------------+-----------------------------------------------------------|
-| Renew SSL certificate           | ~sudo certbot renew~                                      |
 | Login to Docker container shell | ~docker exec -it <CONTAINER NAME> sh~                     |
 | Copy files to Docker container  | ~docker cp <HOST PATH> <CONTAINER NAME>:<CONTAINER PATH>~ |
 | Force recreate container        | ~docker up --force-recreate -d~                           |
