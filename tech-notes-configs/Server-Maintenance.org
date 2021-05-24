@@ -91,7 +91,7 @@ For Gitea, remember to update configs, templates, and locales if needed. TTRSS d
 
 #+BEGIN_SRC sh
 $ docker pull <IMAGE>
-$ docker compose up -d
+$ docker-compose up -d
 $ docker image prune
 #+END_SRC
 
