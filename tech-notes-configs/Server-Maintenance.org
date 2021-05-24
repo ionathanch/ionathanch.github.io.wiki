@@ -73,7 +73,7 @@ To     Action    From
 |---------------------------------+-----------------------------------------------------------|
 | Login to Docker container shell | ~docker exec -it <CONTAINER NAME> sh~                     |
 | Copy files to Docker container  | ~docker cp <HOST PATH> <CONTAINER NAME>:<CONTAINER PATH>~ |
-| Force recreate container        | ~docker up --force-recreate -d~                           |
+| Force recreate container        | ~docker-compose up --force-recreate -d~                   |
 
 See [[https://docs.docker.com/engine/reference/commandline/][Docker CLI docs]] for more commands and this [[https://github.com/ionathanch/docker-compose/blob/master/README.md][Docker Compose template]].
 
