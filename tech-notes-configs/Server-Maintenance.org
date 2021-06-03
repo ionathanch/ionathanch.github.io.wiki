@@ -168,3 +168,19 @@ See docs on [[https://docs.gitea.io/en-us/customizing-gitea/][customizations]] a
 | Configs | ~/var/www/ttrss/config.php~ (in Docker container)                        |
 | Feeds   | ~https://rss.ionathan.ch/opml.php?op=publish&key=<SECRET KEY>~           |
 | Prefs   | =Preferences → Feeds → Export OPML= (checking =Include tt-rss settings=) |
+
+** Mastodon
+
+*** Updating
+
+
+#+BEGIN_SRC sh
+$ sudo -su mastodon
+$ cd ~/live
+$ git pull && git merge master origin/main
+$ bundle install
+$ yarn install
+$ RAILS_ENV=production SKIP_POST_DEPLOYMENT_MIGRATIONS=true bundle exec rails db:migrate
+$ exit
+$ 
+#+END_SRC
