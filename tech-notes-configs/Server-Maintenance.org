@@ -171,20 +171,28 @@ See docs on [[https://docs.gitea.io/en-us/customizing-gitea/][customizations]] a
 
 ** Mastodon
 
-*** Updating
-
+The commands below are executed as ~sudo su mastodon~ in its home directory ~​~/live~.
 Use ~RAILS_ENV=production bundle exec rails --tasks~ to show commands.
 
+*** Updating
+
 #+BEGIN_SRC sh
-$ sudo su mastodon & cd ~/live
 $ git pull && git merge master origin/main
 $ bundle install && yarn install
 $ RAILS_ENV=production SKIP_POST_DEPLOYMENT_MIGRATIONS=true bundle exec rails db:migrate
 $ RAILS_ENV=production bundle exec rails assets:precompile
-$ exit
 $ systemctl reload mastodon-web
 $ systemctl restart mastodon-{sidekiq, streaming}
-$ sudo su mastodon && cd ~/live
 $ RAILS_ENV=production bin/tootctl cache clear
 $ RAILS_ENV=production bundle exec rails db:migrate
+#+END_SRC
+
+*** Modifying locales
+
+Locales are located in ~config/locales~ and ~app/javascript/mastodon/locales~.
+
+#+BEGIN_SRC sh
+$ RAILS_ENV=production bundle exec rails assets:clobber
+$ RAILS_ENV=production bundle exec rails assets:precompile
+$ systemctl reload mastodon-web
 #+END_SRC
