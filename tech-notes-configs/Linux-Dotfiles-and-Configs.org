@@ -126,4 +126,4 @@ extra-arguments = --log-target=syslog
 - Utilities: =rsync=, =rlwrap=, =earlyoom=, =neofetch=, =smartmontools=, =lm_sensors=, =lightdm-settings=, =yay= (AUR)
 - Fonts: =adobe-source-{code, sans, serif}-pro-fonts=, =ttf-fira-code=, =noto-fonts-cjk=, =noto-fonts-emoji=, =ttf-meslo= (AUR)
 - iBus: =ibus=, =ibus-libpinyin=, =ibus-m17n=, =ibus-table-others= (AUR)
-- KDE Plasma: =plasma-desktop=, =kmix=, =kscreen=, =kimtoy=, =powerdevil=, =bluedevil=, =plasma-nm=, =spectacle=
+- KDE Plasma: =plasma-desktop=, =kde-gtk-config=, =kmix=, =kscreen=, =kimtoy=, =powerdevil=, =bluedevil=, =plasma-nm=, =spectacle=
