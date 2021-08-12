@@ -16,9 +16,9 @@ For writing OCaml in VSCode, use the [[https://marketplace.visualstudio.com/item
 #+BEGIN_SRC sh
 $ sudo apt install opam                                 # OCaml package manager
 $ opam init && opam switch create ocaml-base-compiler   # OCaml compiler
-$ opam install ocamlfind zarith ounit merlin user-setup  # OCaml libraries
+$ opam install ocamlfind zarith ounit merlin user-setup # OCaml libraries
 $ opam user-setup install                               # configuring Merlin
-$ ./configure -profile devel -warn-error no               # local binaries, disable errorfying warnings
+$ ./configure -profile devel -warn-error no             # local binaries, disable errorfying warnings
 $ make coqbinaries                # make native code toplevel
 $ make byte                       # make bytecode toplevel
 $ make coqocaml                   # make all OCaml code
