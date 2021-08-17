@@ -32,13 +32,22 @@ $ make theories/<PATH>/<FILE>.vo  # make a specific library
 *** Printing
 
 #+BEGIN_SRC ocaml
-let print_pp msg ppt =
-  let open Format in
-  let open Pp in
-  pp_with std_formatter @@ str msg ++ spc () ++ ppt ++ fnl ()
+let open Format in
+let open Pp in
+let msg : string = ... in
+let cstr : Constr.constr = ... in
+(* See Pp.mli for more handy dandy pretty printers *)
+let prs : Pp.t list = [str msg; spc (); Constr.debug_print cstr; fnl ()] in
 
-let print_constr msg cstr =
-  print_pp msg (Constr.debug_print cstr)
+(* Print to file *)
+let oc = open_out_gen [Open_append; Open_creat] 0o666 "out.txt" in
+let fmt = formatter_of_out_channel oc in
+pp_with fmt @@ seq prs;
+pp_print_flush fmt ();
+close_out oc;
+
+(* Print to stdout *)
+pp_with std_formatter @@ seq prs;
 #+END_SRC
 
 *** From toplevel
@@ -56,7 +65,7 @@ let print_constr msg cstr =
 2. ~source db~ (optionally load printers)
 3. ~break @ Module 123~ to set breakpoint at line 123 in ~module.ml~
 4. ~run~, then run Coq code in prompt
-5. Useful commands (see [[https://ocaml.org/manual/debugger.html][OCaml manual]] for more:
+5. Useful commands (see [[https://ocaml.org/manual/debugger.html][OCaml manual]] for more):
   - =s=: Step into function
   - =n=: Next function
   - =p var=: Print variable ~var~
