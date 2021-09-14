@@ -4,6 +4,7 @@
 - [[Server maintenance|server-maintenance]]
 - [[Linux dotfiles and configs|linux-dotfiles-and-configs]]
 - [[Display managers|display-managers]]
+- [[Fixing a Linux boot|fixing-a-linux-boot]]
 
 *** Coding and Programming
 - [[Tips on developing Coq|tips-on-developing-coq]]
