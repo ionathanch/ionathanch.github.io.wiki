@@ -67,6 +67,39 @@ To     Action    From
 4. [ /Local/ ] Copy public SSH key: ~ssh-copy-id <USER>@<REMOTE>~
 5. [ /Remote/ ] Disable password login: ~PasswordAuthentication no~
 
+** Hetzner storage box access
+
+*** CIFS
+
+To mount via CIFS, install ~cifs-utils~ first.
+
+#+BEGIN_SRC sh
+$ id -u <local username> && id -g <local username> # get UID and GID
+$ sudo mkdir /mnt/<mountpoint>
+$ sudo mount.cifs -o seal,username=<username>,password=<password>,uid=<UID>,gid=<GID> //<username>.your-storagebox.de/backup /mnt/<mountpoint>
+#+END_SRC
+
+Alternatively, add below to ~/etc/fstab~ and mount with ~sudo mount /mnt/<mountpoint>~.
+
+#+BEGIN_SRC sh
+//<username>.your-storagebox.de/backup /mnt/<mountpoint> cifs iocharset=utf8,rw,seal,username=<username>,password=<password>,uid=<UID>,gid=<GID>,file_mode=0660,dir_mode=0770 0 0
+#+END_SRC
+
+See [[https://docs.hetzner.com/robot/storage-box/access/access-samba-cifs][Access with SAMBA/CIFS]] for more details.
+
+*** SSH, SCP, and rsync
+
+To access via SSH key, copy public key to ~.ssh/authorized_keys~.
+
+#+BEGIN_SRC sh
+# Using SCP to copy files
+$ scp -P 23 <file> <username>@<username>.your-storagebox.de:<destination>
+# Using rsync over SSH to copy files (archive, verbose, progress, partial)
+$ rsync -avP --rsh="ssh -p23" <directory> <username>@<username>.your-storagebox.de:<destination>
+#+END_SRC
+
+See [[https://docs.hetzner.com/robot/storage-box/access/access-ssh-rsync-borg/][Access with SSH/rsync/BorgBackup]] for more details.
+
 ** Docker
 
 | Task                            | Command                                                   |
