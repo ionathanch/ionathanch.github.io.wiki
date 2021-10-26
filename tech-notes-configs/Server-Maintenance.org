@@ -71,15 +71,25 @@ To     Action    From
 
 *** SSH, SCP, rsync, SFTP
 
-To access via SSH key, copy public key to ~.ssh/authorized_keys~.
+To access via SSH key, copy public key to ~<username>@<username>.your-storagebox.de:.ssh/authorized_keys~.
+
+For convenience, set the username and port for this host:
+
+#+BEGIN_SRC ini
+HOST <username>.your-storagebox.de
+  USER <username>
+  PORT 23
+#+END_SRC
+
+The following commands omit the port and username.
 
 #+BEGIN_SRC sh
 # Using SCP to copy files (recursive, port 23)
-$ scp -rP 23 <file> <username>@<username>.your-storagebox.de:<destination>
-# Using rsync over SSH to copy files (archive, verbose, progress, partial, SSH over port 23)
-$ rsync -avP --rsh="ssh -p23" <directory> <username>@<username>.your-storagebox.de:<destination>
-# Logging into SFTP over SSH (port 23)
-$ sftp -P 23 <username>@<username>.your-storagebox.de
+$ scp -r <file> <username>.your-storagebox.de:<destination>
+# Using rsync over SSH to copy files (archive, verbose, progress, partial)
+$ rsync -avP <directory> <username>.your-storagebox.de:<destination>
+# Logging into SFTP over SSH
+$ sftp <username>.your-storagebox.de
 #+END_SRC
 
 See [[https://docs.hetzner.com/robot/storage-box/access/access-ssh-rsync-borg/][Access with SSH/rsync/BorgBackup]] for more details.
@@ -89,7 +99,7 @@ See [[https://docs.hetzner.com/robot/storage-box/access/access-ssh-rsync-borg/][
 To access via SSH key, copy public key to ~.ssh/authorized_keys~.
 Configuration for rclone in ~.config/rclone/rclone.conf~:
 
-#+BEGIN_SRC conf
+#+BEGIN_SRC ini
 [<name>]
 type = sftp
 host = <username>.your-storagebox.de
