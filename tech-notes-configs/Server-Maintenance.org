@@ -69,6 +69,38 @@ To     Action    From
 
 ** Hetzner storage box access
 
+*** SSH, SCP, rsync, SFTP
+
+To access via SSH key, copy public key to ~.ssh/authorized_keys~.
+
+#+BEGIN_SRC sh
+# Using SCP to copy files (recursive, port 23)
+$ scp -rP 23 <file> <username>@<username>.your-storagebox.de:<destination>
+# Using rsync over SSH to copy files (archive, verbose, progress, partial, SSH over port 23)
+$ rsync -avP --rsh="ssh -p23" <directory> <username>@<username>.your-storagebox.de:<destination>
+# Logging into SFTP over SSH (port 23)
+$ sftp -P 23 <username>@<username>.your-storagebox.de
+#+END_SRC
+
+See [[https://docs.hetzner.com/robot/storage-box/access/access-ssh-rsync-borg/][Access with SSH/rsync/BorgBackup]] for more details.
+
+*** rclone and SFTP
+
+To access via SSH key, copy public key to ~.ssh/authorized_keys~.
+Configuration for rclone in ~.config/rclone/rclone.conf~:
+
+#+BEGIN_SRC conf
+[<name>]
+type = sftp
+host = <username>.your-storagebox.de
+user = <username>
+port = 23
+key_file = ~/.ssh/id_ed25519
+#+END_SRC
+
+Mount using ~rclone mount <name> <mountpoint>~.
+See [[https://rclone.org/sftp/][SFTP]] for more details.
+
 *** CIFS
 
 To mount via CIFS, install ~cifs-utils~ first.
@@ -86,19 +118,6 @@ Alternatively, add below to ~/etc/fstab~ and mount with ~sudo mount /mnt/<mountp
 #+END_SRC
 
 See [[https://docs.hetzner.com/robot/storage-box/access/access-samba-cifs][Access with SAMBA/CIFS]] for more details.
-
-*** SSH, SCP, and rsync
-
-To access via SSH key, copy public key to ~.ssh/authorized_keys~.
-
-#+BEGIN_SRC sh
-# Using SCP to copy files
-$ scp -P 23 <file> <username>@<username>.your-storagebox.de:<destination>
-# Using rsync over SSH to copy files (archive, verbose, progress, partial)
-$ rsync -avP --rsh="ssh -p23" <directory> <username>@<username>.your-storagebox.de:<destination>
-#+END_SRC
-
-See [[https://docs.hetzner.com/robot/storage-box/access/access-ssh-rsync-borg/][Access with SSH/rsync/BorgBackup]] for more details.
 
 ** Docker
 
