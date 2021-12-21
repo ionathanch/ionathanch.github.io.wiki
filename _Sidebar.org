@@ -15,6 +15,7 @@
 - [[Arch package managers|arch-package-managers]]
 - [[i3 keybindings|i3-keybindings]]
 - [[Jekyll|jekyll]]
+- [[Cedille|cedille]]
 
 *** Uncategorized
 - [[Packing checklist|packing-checklist]]
