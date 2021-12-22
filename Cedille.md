@@ -27,23 +27,54 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 ## Syntax
 
 ```cedille
+module cedille.
+
+{- Preliminaries
+   The following are the basic forms of quantification, abstraction, and application.
+
+   Quant.       Abstract.    Appl.
+   ---------    ---------    -----
+   Π x: ★. ★    λ X: ★. U    T ·U
+   Π x: T. ★    λ x: T. U    T  e
+   ∀ X: ★. U    Λ X: ★. e    t ·U
+   ∀ x: T. U    Λ x: T. e    t -e
+   Π x: T. U    λ x: T. e    t  e
+-}
+
 -- Declare type with kind
-False ◂ ★
-= ∀ X: ★. X.
+Unit ◂ ★
+= ∀ X: ★. X ➔ X.
 
 -- Declare term with type
-unit : ∀ X: ★. X ➔ X
+unit : Unit
 = Λ X. λ x. x.
 
 -- Local definitions
+true : ∀ X: ★. X ➔ X ➔ X
+= Λ X. λ x.
+  -- Erased definition
+  {Y: ★ = X} -
+  -- Non-erased definition
+  [ignore: Y ➔ Y = λ y. x] -
+  ignore.
 
 -- Trivial equality proof with implicit term
 refl : ∀ X: ★. ∀ x: X. {x ≃ x}
 = Λ X. Λ x. β.
 
 -- Rewriting via an equality
+-- Given a goal type T and an equality p: {e ≃ e'},
+-- ρ p - u will rewrite T containing e to T' containing e'
+-- in place of e, proving T' with u.
+sym : ∀ X: ★. ∀ x: X. ∀ y: X. {x ≃ y} ➔ {y ≃ x}
+= Λ X. Λ x. Λ y. λ p. ρ p - β.
 
 -- Casting via an equality
+-- Given terms e: T, e': T', and equality p: {e ≃ e'},
+-- φ p - e {|e'|} erases to e' but has type T.
+omega : {λ x. x ≃ λ x. x x} ➔ Unit
+= λ p. [omega = φ p - unit {|λ x. x x|}] -
+  omega ·Unit omega.
 
 -- Declaring a datatype
 
