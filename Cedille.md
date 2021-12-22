@@ -81,8 +81,7 @@ J : ∀ X: ★. ∀ x: X. ∀ P: (Π y: X. {x ≃ y} ➔ ★).
 -- Given terms e: T, e', and equality p: {e ≃ e'},
 -- φ p - e {|e'|} erases to e' but has type T.
 omega : {λ x. x ≃ λ x. x x} ➔ Unit
-= λ p. [omega = φ p - unit {|λ x. x x|}] -
-  omega ·Unit omega.
+= λ p. [omega = φ p - unit {|λ x. x x|}] - omega omega.
 
 -- Ex falso quodlibet
 -- Given an equality p: {e ≃ e'} of Böhm-separable terms,
