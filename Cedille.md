@@ -72,8 +72,8 @@ sym : ∀ X: ★. ∀ x: X. ∀ y: X. {x ≃ y} ➔ {y ≃ x}
 -- this allows the type of d to match the goal type
 -- after rewriting by (sym p) from y to x.
 J : ∀ X: ★. ∀ x: X. ∀ P: (Π y: X. {x ≃ y} ➔ ★).
-   ∀ y: X. Π p: {x ≃ y}. Π d: P x β{|p|}. P y p
-= Λ X. Λ x. Λ P. Λ y. λ p. λ d. ρ (sym ·X -x -y p) - d.
+   ∀ y: X. ∀ p: {x ≃ y}. Π d: P x β{|p|}. P y p
+= Λ X. Λ x. Λ P. Λ y. Λ p. λ d. ρ (sym ·X -x -y p) - d.
 
 -- Casting via an equality
 -- Given terms e: T, e', and equality p: {e ≃ e'},
