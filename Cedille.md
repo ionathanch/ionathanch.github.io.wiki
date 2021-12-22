@@ -49,10 +49,11 @@ unit : Unit
 true : ∀ X: ★. X ➔ X ➔ X
 = Λ X. λ x.
   -- Erased definition
-  {Y: ★ = X} -
+  {Y: ★ = X} - λ y: Y. x.
+false : ∀ X: ★. X ➔ X ➔ X
+= Λ X. λ x.
   -- Non-erased definition
-  [ignore: Y ➔ Y = λ y. x] -
-  ignore.
+  [id : X ➔ X = λ y. y] - id.
 
 -- Trivial equality proof
 refl : ∀ X: ★. ∀ x: X. {x ≃ x}
@@ -81,6 +82,13 @@ J : ∀ X: ★. ∀ x: X. ∀ P: (Π y: X. {x ≃ y} ➔ ★).
 omega : {λ x. x ≃ λ x. x x} ➔ Unit
 = λ p. [omega = φ p - unit {|λ x. x x|}] -
   omega ·Unit omega.
+
+-- Ex falso quodlibet
+-- Given an equality p: {e ≃ e'} of Böhm-separable terms,
+-- i.e. terms with distinct closed head-normal forms,
+-- δ - p can be assigned any type.
+absurd : {true ≃ false} ➔ ∀ X: ★. X
+= λ p. δ - p.
 
 -- Declaring a datatype
 
