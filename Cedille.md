@@ -27,8 +27,6 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 ## Syntax
 
 ```cedille
-module cedille.
-
 {- Preliminaries
    The following are the basic forms of quantification, abstraction, and application.
 
@@ -68,6 +66,14 @@ refl : ∀ X: ★. ∀ x: X. {x ≃ x}
 -- in place of e, proving T' with u.
 sym : ∀ X: ★. ∀ x: X. ∀ y: X. {x ≃ y} ➔ {y ≃ x}
 = Λ X. Λ x. Λ y. λ p. ρ p - β.
+
+-- Equality with explicit erasure term
+-- The erasure of an equality proof β{|e|} is e;
+-- this allows the type of d to match the goal type
+-- after rewriting by (sym p) from y to x.
+J : ∀ X: ★. ∀ x: X. ∀ P: (Π y: X. {x ≃ y} ➔ ★).
+   ∀ y: X. Π p: {x ≃ y}. Π d: P x β{|p|}. P y p
+= Λ X. Λ x. Λ P. Λ y. λ p. λ d. ρ (sym ·X -x -y p) - d.
 
 -- Casting via an equality
 -- Given terms e: T, e': T', and equality p: {e ≃ e'},
