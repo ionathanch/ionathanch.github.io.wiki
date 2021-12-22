@@ -26,7 +26,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 
 ### Preliminaries
 
-| Shape                 | Quantification | Abstraction | Application |
+| Function shape        | Quantification | Abstraction | Application |
 | --------------------- | -------------- | ----------- | ----------- |
 | Type to type          | `Π x: 𝒌. 𝒌`    | `λ X: 𝒌. U` | `T ·U`      |
 | Term to type          | `Π x: T. 𝒌`    | `λ x: T. U` | `T  e`      |
