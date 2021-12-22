@@ -35,6 +35,8 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | Term to term (erased) | `∀ x: T. U`    | `Λ x: T. e` | `t -e`      |
 | Term to term          | `Π x: T. U`    | `λ x: T. e` | `t  e`      |
 
+Note: It appears that erased type applications can be left out and inferred, but not implicit term applications.
+
 ### Examples
 
 ```agda
