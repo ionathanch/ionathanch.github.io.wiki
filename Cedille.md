@@ -18,6 +18,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | <u>**b**</u>eta           | β |
 | <u>**R**</u>ho            | ρ |
 | <u>**F**</u>i             | φ |
+| <u>**d**</u>elta          | δ |
 | <u>**m**</u>u             | μ |
 | <u>**c**</u>ase           | σ |
 | <u>**x**</u>              | χ |
