@@ -1,11 +1,9 @@
-# Cedille 1
-
 ## Unicode shortcuts
 
 These can be entered in Emacs using `\◌`, replacing the hole with the bolded, underlined character of the mnemonic.
 
 | Mnemonic | Character |
-|----------|-----------|
+| -------- |:---------:|
 | <u>**h**</u>ole           | ● |
 | <u>**l**</u>ambda         | λ |
 | <u>**L**</u>ambda         | Λ |
@@ -26,19 +24,19 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 
 ## Syntax
 
-```cedille
-{- Preliminaries
-   The following are the basic forms of quantification, abstraction, and application.
+### Preliminaries
 
-   Quant.       Abstract.    Appl.
-   ---------    ---------    -----
-   Π x: ★. ★    λ X: ★. U    T ·U
-   Π x: T. ★    λ x: T. U    T  e
-   ∀ X: ★. U    Λ X: ★. e    t ·U
-   ∀ x: T. U    Λ x: T. e    t -e
-   Π x: T. U    λ x: T. e    t  e
--}
+| Shape                 | Quantification | Abstraction | Application |
+| --------------------- | -------------- | ----------- | ----------- |
+| Type to type          | `Π x: 𝒌. 𝒌`    | `λ X: 𝒌. U` | `T ·U`      |
+| Term to type          | `Π x: T. 𝒌`    | `λ x: T. U` | `T  e`      |
+| Type to term (erased) | `∀ X: 𝒌. U`    | `Λ X: 𝒌. e` | `t ·U`      |
+| Term to term (erased) | `∀ x: T. U`    | `Λ x: T. e` | `t -e`      |
+| Term to term          | `Π x: T. U`    | `λ x: T. e` | `t  e`      |
 
+### Examples
+
+```agda
 -- Declare type with kind
 Unit ◂ ★
 = ∀ X: ★. X ➔ X.
@@ -56,7 +54,7 @@ true : ∀ X: ★. X ➔ X ➔ X
   [ignore: Y ➔ Y = λ y. x] -
   ignore.
 
--- Trivial equality proof with implicit term
+-- Trivial equality proof
 refl : ∀ X: ★. ∀ x: X. {x ≃ x}
 = Λ X. Λ x. β.
 
@@ -64,8 +62,10 @@ refl : ∀ X: ★. ∀ x: X. {x ≃ x}
 -- Given a goal type T and an equality p: {e ≃ e'},
 -- ρ p - u will rewrite T containing e to T' containing e'
 -- in place of e, proving T' with u.
+-- The term e of a trivial reflexive proof {e ≃ e}
+-- can be specified using β<y>.
 sym : ∀ X: ★. ∀ x: X. ∀ y: X. {x ≃ y} ➔ {y ≃ x}
-= Λ X. Λ x. Λ y. λ p. ρ p - β.
+= Λ X. Λ x. Λ y. λ p. ρ p - β<y>.
 
 -- Equality with explicit erasure term
 -- The erasure of an equality proof β{|e|} is e;
@@ -76,7 +76,7 @@ J : ∀ X: ★. ∀ x: X. ∀ P: (Π y: X. {x ≃ y} ➔ ★).
 = Λ X. Λ x. Λ P. Λ y. λ p. λ d. ρ (sym ·X -x -y p) - d.
 
 -- Casting via an equality
--- Given terms e: T, e': T', and equality p: {e ≃ e'},
+-- Given terms e: T, e', and equality p: {e ≃ e'},
 -- φ p - e {|e'|} erases to e' but has type T.
 omega : {λ x. x ≃ λ x. x x} ➔ Unit
 = λ p. [omega = φ p - unit {|λ x. x x|}] -
