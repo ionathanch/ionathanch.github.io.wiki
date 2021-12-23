@@ -87,7 +87,9 @@ J : ∀ X: ★. ∀ x: X. ∀ P: (Π y: X. {x ≃ y} ➔ ★).
 -- creating the motive (λ y: X. λ p: {x ≃ y}. P x ➔ P y) (p is unused),
 -- then applies the motive to (J ·X -x).
 -- Without θ, this would be written as J ·X -x ·P' -y -p (λ px. px),
--- which would be a lot more tedious to write with P' explicitly stated.
+-- which would be a lot more tedious to write with P' explicitly stated,
+-- especially since the abstracted types X and {x ≃ y}
+-- syntactically need to be written out in full.
 subst : ∀ X: ★. ∀ x: X. ∀ y: X. ∀ P: X ➔ ★. ∀ p: {x ≃ y}. P x ➔ P y
 = Λ X. Λ x. Λ y. Λ P. Λ p. θ<y p> (J ·X -x) -y -p (λ px. px).
 
