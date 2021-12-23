@@ -19,6 +19,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | <u>**R**</u>ho            | ρ |
 | <u>**F**</u>i             | φ |
 | <u>**d**</u>elta          | δ |
+| <u>**t**</u>eta           | θ |
 | <u>**m**</u>u             | μ |
 | <u>**c**</u>ase           | σ |
 | <u>**x**</u>              | χ |
@@ -77,7 +78,18 @@ sym : ∀ X: ★. ∀ x: X. ∀ y: X. {x ≃ y} ➔ {y ≃ x}
 -- after rewriting by (sym p) from y to x.
 J : ∀ X: ★. ∀ x: X. ∀ P: (Π y: X. {x ≃ y} ➔ ★).
    ∀ y: X. ∀ p: {x ≃ y}. Π d: P x β{|p|}. P y p
-= Λ X. Λ x. Λ P. Λ y. Λ p. λ d. ρ (sym ·X -x -y p) - d.
+= Λ X. Λ x. Λ P. Λ y. Λ p. λ d. ρ (sym -x -y p) - d.
+
+-- Subst via J with automatic motive inference
+-- In the below where the θ term is, the desired type is P x ➔ P y.
+-- We wish to use J to prove this, and J requires a motive P'.
+-- θ<y p> then abstracts the desired type over these variables,
+-- creating the motive (λ y: X. λ p: {x ≃ y}. P x ➔ P y) (p is unused),
+-- then applies the motive to (J ·X -x).
+-- Without θ, this would be written as J ·X -x ·P' -y -p (λ px. px),
+-- which would be a lot more tedious to write with P' explicitly stated.
+subst : ∀ X: ★. ∀ x: X. ∀ y: X. ∀ P: X ➔ ★. ∀ p: {x ≃ y}. P x ➔ P y
+= Λ X. Λ x. Λ y. Λ P. Λ p. θ<y p> (J ·X -x) -y -p (λ px. px).
 
 -- Casting via an equality
 -- Given terms e: T, e', and equality p: {e ≃ e'},
@@ -91,10 +103,4 @@ omega : {λ x. x ≃ λ x. x x} ➔ Unit
 -- δ - p can be assigned any type.
 absurd : {true ≃ false} ➔ ∀ X: ★. X
 = λ p. δ - p.
-
--- Declaring a datatype
-
--- Case destruction with motive
-
--- Induction with motive
 ```
