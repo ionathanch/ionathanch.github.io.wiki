@@ -105,4 +105,10 @@ omega : {λ x. x ≃ λ x. x x} ➔ Unit
 -- δ - p can be assigned any type.
 absurd : {true ≃ false} ➔ ∀ X: ★. X
 = λ p. δ - p.
+
+-- Declaring a datatype
+
+-- Case destruction with motive
+
+-- Induction with motive
 ```
