@@ -68,7 +68,7 @@ refl : ∀ X: ★. ∀ x: X. {x ≃ x}
 -- ρ p - u will rewrite T containing e to T' containing e'
 -- in place of e, proving T' with u.
 -- The term e of a trivial reflexive proof {e ≃ e}
--- can be specified using β<y>.
+-- can be specified using β<e>.
 sym : ∀ X: ★. ∀ x: X. ∀ y: X. {x ≃ y} ➔ {y ≃ x}
 = Λ X. Λ x. Λ y. λ p. ρ p - β<y>.
 
