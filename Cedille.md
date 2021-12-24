@@ -96,7 +96,7 @@ subst : ∀ X: ★. ∀ x: X. ∀ y: X. ∀ P: X ➔ ★. ∀ p: {x ≃ y}. P x 
 -- Casting via an equality
 -- Given terms e: T, e', and equality p: {e ≃ e'},
 -- φ p - e {|e'|} erases to e' but has type T.
-omega : {λ x. x ≃ λ x. x x} ➔ Unit
+Omega : {λ x. x ≃ λ x. x x} ➔ Unit
 = λ p. [omega = φ p - unit {|λ x. x x|}] - omega omega.
 
 -- Ex falso quodlibet
