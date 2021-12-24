@@ -107,8 +107,26 @@ absurd : {true ≃ false} ➔ ∀ X: ★. X
 = λ p. δ - p.
 
 -- Declaring a datatype
+-- Parameters are elided in all recursive references.
+data Acc (X: ★) (R: X ➔ X ➔ ★) : X ➔ ★ =
+| acc : ∀ x: X. (∀ y: X. R y x ➔ Acc y) ➔ Acc x.
 
 -- Case destruction with motive
+-- Given a construction c, σ c @P { | C a… ➔ e } deconstructs c
+-- into a constructor C and arguments a…, producing e
+-- (where a… may be types ·X or implicits -x, but not parameters)
+-- with optional explicit motive P abstracting over indices and target.
+-- Supposing inductive I and P = λ i…. λ x. P', in Coq this would be
+-- case c as x in I _… i… return P' of | C a… ➔ e end.
+accessible : ∀ X: ★. ∀ R: X ➔ X ➔ ★.
+             ∀ x: X. ∀ y: X. R y x ➔ Acc ·X ·R x ➔ Acc ·X ·R y
+= Λ X. Λ R. Λ x. Λ y. λ r. λ accx.
+σ accx @(λ x': X. λ accx': Acc ·X ·R x'. {x' ≃ x} ➔ Acc ·X ·R y) {
+| acc -x' accy ➔ λ p. accy -y (ρ p - r)
+} β<x>.
+-- Note that destructing something with an index doesn't unify
+-- the index outside of the destruction and inside of it,
+-- so using the convoy pattern may be necessary.
 
 -- Induction with motive
 ```
