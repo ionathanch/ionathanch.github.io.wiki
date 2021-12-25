@@ -128,5 +128,20 @@ accessible : ∀ X: ★. ∀ R: X ➔ X ➔ ★.
 -- the index outside of the destruction and inside of it,
 -- so using the convoy pattern may be necessary.
 
--- Induction with motive
+-- Well-founded induction
+-- If all X are accessible and the predicate P holding for all y R x
+-- means that it holds for x, then P holds for all x.
+-- Given a construction c, μ f. c @P { | C a… ➔ e } is a fixed point
+-- recurring on c, again with optional explicit motive P.
+-- Supposing inductive I, in Coq this would be an applied fixpoint
+-- (fix f (x: I) : P x := case x of | C a… ➔ e end) c
+-- (omitting inductive parameters and indices).
+-- Notably, the type of f abstracts over the indices as well.
+wfind : ∀ X: ★. ∀ R: X ➔ X ➔ ★. (∀ x: X. Acc ·X ·R x) ➔
+        ∀ P: X ➔ ★. (∀ x: X. (∀ y: X. R y x ➔ P y) ➔ P x) ➔
+        ∀ x: X. P x
+= Λ X. Λ R. λ accessible. Λ P. λ ih. Λ x.
+μ wfind-acc. (accessible -x) @(λ x: X. λ accx: Acc ·X ·R x. P x) {
+| acc -x' accy ➔ ih -x' (Λ y. λ r. wfind-acc -y (accy -y r))
+}.
 ```
