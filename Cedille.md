@@ -136,7 +136,7 @@ accessible : ∀ X: ★. ∀ R: X ➔ X ➔ ★.
 -- Supposing inductive I, in Coq this would be an applied fixpoint
 -- (fix f (x: I) : P x := case x of | C a… ➔ e end) c
 -- (omitting inductive parameters and indices).
--- Notably, the type of f abstracts over the indices as well.
+-- Notably, the type of f abstracts over the indices as well (see below)
 wfind : ∀ X: ★. ∀ R: X ➔ X ➔ ★. (∀ x: X. Acc ·X ·R x) ➔
         ∀ P: X ➔ ★. (∀ x: X. (∀ y: X. R y x ➔ P y) ➔ P x) ➔
         ∀ x: X. P x
@@ -145,3 +145,24 @@ wfind : ∀ X: ★. ∀ R: X ➔ X ➔ ★. (∀ x: X. Acc ·X ·R x) ➔
 | acc -x' accy ➔ ih -x' (Λ y. λ r. wfind -y (accy -y r))
 }.
 ```
+
+## Generated Definitions
+
+Given a data definition (using `Acc` above as an example), three additional definitions are generated.
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `Is/Acc` | `Π X: ★. Π R: X ➔ X ➔ ★. (X ➔ ★) ➔ ★` | `X ➔ ★` that can be used as `Acc` |
+| `is/Acc` | `∀ X: ★. ∀ R: X ➔ X ➔ ★. Is/Acc ·X ·R (Acc ·X ·R)` | Trivial proof of `Is/Acc` |
+| `to/Acc` | `∀ X: ★. ∀ R: X ➔ X ➔ ★. ∀ A: X ➔ ★.` <br/> `Is/Acc ·X ·R ·A ➔ ∀ x: X. Acc ·X ·R x` | Casts `A` to `Acc ·X ·R` |
+
+Inside of a `μ f. acc @P { ... }` (again using induction on an `Acc ·X ·R` as an example), another three definitions are generated.
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `Type/f` | `X ➔ ★` | Type of recursive arguments to `f` |
+| `isType/f` | `Is/Acc ·X ·R Type/f` | `Type/f` is an `Acc ·X ·R` |
+| `f` | `∀ x: X . ∀ acc: Type/f x ➔` <br/> `P x (to/Acc ·X ·R ·Type/f -isType/f -x acc)` | Type of fixpoint |
+
+The most common use case is changing an `acc : Type/f x` into an `Acc ·X ·R x` proper with `to/Acc -isType/f -x acc`.
+(Note that type applications to definitions can be omitted when inferrable but are included above for clarity.)
