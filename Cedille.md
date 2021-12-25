@@ -141,7 +141,7 @@ wfind : ∀ X: ★. ∀ R: X ➔ X ➔ ★. (∀ x: X. Acc ·X ·R x) ➔
         ∀ P: X ➔ ★. (∀ x: X. (∀ y: X. R y x ➔ P y) ➔ P x) ➔
         ∀ x: X. P x
 = Λ X. Λ R. λ accessible. Λ P. λ ih. Λ x.
-μ wfind-acc. (accessible -x) @(λ x: X. λ accx: Acc ·X ·R x. P x) {
-| acc -x' accy ➔ ih -x' (Λ y. λ r. wfind-acc -y (accy -y r))
+μ wfind. (accessible -x) @(λ x: X. λ accx: Acc ·X ·R x. P x) {
+| acc -x' accy ➔ ih -x' (Λ y. λ r. wfind -y (accy -y r))
 }.
 ```
