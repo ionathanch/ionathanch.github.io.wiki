@@ -24,9 +24,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | <u>**c**</u>ase           | σ |
 | <u>**x**</u>              | χ |
 
-## Syntax
-
-### Preliminaries
+## Basic Syntax
 
 | Function shape        | Quantification | Abstraction | Application |
 | --------------------- | -------------- | ----------- | ----------- |
@@ -38,7 +36,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 
 Note: It appears that type applications can be left out and inferred, but not implicit term applications.
 
-### Examples
+## Constructs and Examples
 
 ```agda
 -- Declare type with kind
@@ -166,3 +164,11 @@ Inside of a `μ f. acc @P { ... }` (again using induction on an `Acc ·X ·R` as
 
 The most common use case is changing an `acc : Type/f x` into an `Acc ·X ·R x` proper with `to/Acc -isType/f -x acc`.
 (Note that type applications to definitions can be omitted when inferrable but are included above for clarity.)
+
+## Erasures
+
+| Erased term | Erases to |
+| ----------- | --------- |
+
+
+## Typing Rules
