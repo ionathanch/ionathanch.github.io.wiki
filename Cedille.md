@@ -167,8 +167,17 @@ The most common use case is changing an `acc : Type/f x` into an `Acc ·X ·R x`
 
 ## Erasures
 
-| Erased term | Erases to |
-| ----------- | --------- |
-
+| Erased term  | Erases to |
+| ------------ | --------- |
+| `‖x‖`        | `x`        |
+| `‖λ x. t‖`   | `λ x. ‖t‖` |
+| `‖t u‖`      | `‖t‖ ‖u‖`  |
+| `‖Λ x. t‖`   | `‖t‖` |
+| `‖t ·U‖`     | `‖t‖` |
+| `‖t -u‖`     | `‖t‖` |
+| `‖β{\|t\|}‖` | `‖t‖` |
+| `‖ρ p - t‖`  | `‖t‖` |
+| `‖φ p - u {\|t\|}‖` | `‖t‖`|
+| `‖δ - p‖`    | `` |
 
 ## Typing Rules
