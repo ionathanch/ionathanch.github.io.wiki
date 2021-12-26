@@ -175,6 +175,9 @@ The most common use case is changing an `acc : Type/f x` into an `Acc ·X ·R x`
   <br/>`φ (void ·{void ≃ t}) - (void ·X) {|t|}`.
 * Given `t: T`, `u: P t`, and `p: {t ≃ u}`, an element of the intersection type `ι x: T. P x` is constructible despite having a propositional rather than definitional equality by
   <br/>`[t, φ (ϛ p) - u {|t|}]`.
+* When casing on an inductive `e: I i` with index `i`, the deconstruction `C i' a` for constructor `C` with argument `a` does not definitionally equate `i` to `i'`. To have the propositional equality available, use a convoy pattern:
+  <br/>`μ fix. e @P { C i a ➔ body }` (doesn't type check) becomes
+  <br/>`μ fix. e @(λ i'. λ e'. {i ≃ i'} ➔ P i' e') { C i' a ➔ λ p. ρ p - body } β<i>`.
 
 ## Erasures
 
