@@ -204,7 +204,7 @@ The below are only the kinding and typing rules for equality and intersection.
 ────────────────
 Γ ⊢ t₁ ≃ t₂ : ★
 
-‖t₁‖ ≡ ‖t₂‖    Γ ⊢ u
+Γ ⊢ u    ‖t₁‖ ≡ ‖t₂‖
 ────────────────────
 Γ ⊢ β{|u|} : t₁ ≃ t₂
 
