@@ -171,8 +171,10 @@ The most common use case is changing an `acc : Type/f x` into an `Acc ·X ·R x`
 
 ## Tips and Tricks
 
-* Given a falsehood `void: ∀ X: ★. X`, *any* term that erases to `t` can be assigned *any* type `X` by `φ (void ·{void ≃ t}) - (void ·X) {|t|}`.
-* Given `t: T`, `u: P t`, and `p: {t ≃ u}`, an element of the intersection type `ι x: T. P x` is constructible despite having a propositional rather than definitional equality by `[t, φ (ϛ p) - u {|t|}]`.
+* Given a falsehood `void: ∀ X: ★. X`, *any* term that erases to `t` can be assigned *any* type `X` by
+  <br/>`φ (void ·{void ≃ t}) - (void ·X) {|t|}`.
+* Given `t: T`, `u: P t`, and `p: {t ≃ u}`, an element of the intersection type `ι x: T. P x` is constructible despite having a propositional rather than definitional equality by
+  <br/>`[t, φ (ϛ p) - u {|t|}]`.
 
 ## Erasures
 
