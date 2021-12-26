@@ -100,9 +100,12 @@ Omega : {λ x. x ≃ λ x. x x} ➔ Unit
 -- Ex falso quodlibet
 -- Given an equality p: {e ≃ e'} of Böhm-separable terms,
 -- i.e. terms with distinct closed head-normal forms,
--- δ - p can be assigned any type.
+-- δ - p can be assigned any type (although it erases to λ x. x).
+-- Then φ can be used to construct an X that erases to any term;
+-- in the below example it erases to p, just for fun.
 absurd : {true ≃ false} ➔ ∀ X: ★. X
-= λ p. δ - p.
+= λ p. [void: ∀ X: ★. X = δ - p] -
+Λ X. φ (void ·{void ≃ p}) - (void ·X) {|p|}.
 
 -- Declaring a datatype
 -- Parameters are elided in all recursive references.
