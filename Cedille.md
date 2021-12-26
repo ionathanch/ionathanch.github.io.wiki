@@ -55,7 +55,8 @@ true : ∀ X: ★. X ➔ X ➔ X
 false : ∀ X: ★. X ➔ X ➔ X
 = Λ X. λ x.
   -- Non-erased definition
-  [id : X ➔ X = λ y. y] - id.
+  -- χ T - t asserts t has type T
+  [id = χ (X ➔ X) - λ y. y] - id.
 
 -- Trivial equality proof
 refl : ∀ X: ★. ∀ x: X. {x ≃ x}
@@ -178,9 +179,56 @@ The most common use case is changing an `acc : Type/f x` into an `Acc ·X ·R x`
 | `‖Λ x. t‖`   | `‖t‖` |
 | `‖t ·U‖`     | `‖t‖` |
 | `‖t -u‖`     | `‖t‖` |
+| `‖χ T - t‖`  | `‖t‖` |
 | `‖β{\|t\|}‖` | `‖t‖` |
 | `‖ρ p - t‖`  | `‖t‖` |
 | `‖φ p - u {\|t\|}‖` | `‖t‖`|
-| `‖δ - p‖`    | `λ x. x` |
+| `‖δ - p‖`    | `λ x. x`|
+| `‖[t, u]‖`   | `‖t‖` |
+| `‖t.1‖`, `‖t.2‖`    | `‖t‖` |
 
 ## Typing Rules
+
+Sorting, kinding, typing: `Γ ⊢ 𝒌 : □` — `Γ ⊢ T : 𝒌` — `Γ ⊢ t : T`
+
+Well-scopedness: `Γ ⊢ 𝒌` — `Γ ⊢ T` — `Γ ⊢ t`
+
+The below are only the kinding and typing rules for equality and intersection.
+
+```
+Γ ⊢ t : T
+───────────────
+Γ ⊢ χ T - t : T
+
+Γ ⊢ t₁    Γ ⊢ t₂
+────────────────
+Γ ⊢ t₁ ≃ t₂ : ★
+
+‖t₁‖ ≡ ‖t₂‖    Γ ⊢ u
+────────────────────
+Γ ⊢ β{|u|} : t₁ ≃ t₂
+
+Γ ⊢ p : {t₁ ≃ t₂}    Γ ⊢ u : T[x ↦ t₂]
+──────────────────────────────────────
+Γ ⊢ ρ p - u : T[x ↦ t₁]
+
+Γ ⊢ p : {t₁ ≃ t₂}    Γ ⊢ t₁ : T
+───────────────────────────────
+Γ ⊢ φ p - t₁ {|t₂|} : T
+
+Γ ⊢ p : {t₁ ≃ t₂}    ‖t₁‖ ≢ ‖t₂‖
+────────────────────────────────
+Γ ⊢ δ - p : T
+
+Γ ⊢ T : ★    Γ, x: T ⊢ U : ★
+────────────────────────────
+Γ ⊢ ι x: T. U : ★
+
+Γ ⊢ t : T    Γ ⊢ u : U[x ↦ t]    ‖t‖ ≡ ‖u‖
+──────────────────────────────────────────
+Γ ⊢ [t, u] : ι x: T. U
+
+Γ ⊢ t : ι x: T. U
+───────────────────────────────────
+Γ ⊢ t.1 : T    Γ ⊢ t.2 : U[x ↦ t.1]
+```
