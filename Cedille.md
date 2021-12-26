@@ -169,6 +169,11 @@ Inside of a `μ f. acc @P { ... }` (again using induction on an `Acc ·X ·R` as
 The most common use case is changing an `acc : Type/f x` into an `Acc ·X ·R x` proper with `to/Acc -isType/f -x acc`.
 (Note that type applications to definitions can be omitted when inferrable but are included above for clarity.)
 
+## Tips and Tricks
+
+* Given a falsehood `void: ∀ X: ★. X`, *any* term that erases to `t` can be assigned *any* type `X` by `φ (void ·{void ≃ t}) - (void ·X) {|t|}`.
+* Given `t: T`, `u: P t`, and `p: {t ≃ u}`, an element of the intersection type `ι x: T. P x` is constructible despite having a propositional rather than definitional equality by `[t, φ (ϛ p) - u {|t|}]`.
+
 ## Erasures
 
 | Erased term  | Erases to |
