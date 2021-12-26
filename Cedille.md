@@ -178,6 +178,6 @@ The most common use case is changing an `acc : Type/f x` into an `Acc ·X ·R x`
 | `‖β{\|t\|}‖` | `‖t‖` |
 | `‖ρ p - t‖`  | `‖t‖` |
 | `‖φ p - u {\|t\|}‖` | `‖t‖`|
-| `‖δ - p‖`    | `` |
+| `‖δ - p‖`    | `λ x. x` |
 
 ## Typing Rules
