@@ -24,7 +24,25 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | <u>**c**</u>ase           | σ |
 | <u>**x**</u>              | χ |
 
-## Basic Syntax
+## Cedille navigation mode (Emacs)
+
+| Command | Effect |
+| ------- | ------ |
+| `f`     | Sibling node (forward)  |
+| `b`     | Sibling node (backward) |
+| `a`     | Sibling node (first)    |
+| `e`     | Sibling node (last)     |
+| `p`     | Parent node             |
+| `n`     | Child node (prev. visited or first) |
+| `r`     | Next error              |
+| `R`     | Previous error          |
+| `t`     | First error             |
+| `T`     | Last error              |
+| `i`     | Toggle node info        |
+| `c`     | Toggle node context     |
+| `s`     | Toggle file summary     |
+
+## Basic syntax
 
 | Function shape        | Quantification | Abstraction | Application |
 | --------------------- | -------------- | ----------- | ----------- |
@@ -36,7 +54,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 
 Note: It appears that type applications can be left out and inferred, but not implicit term applications.
 
-## Constructs and Examples
+## Constructs and examples
 
 ```agda
 -- Declare type with kind
@@ -148,7 +166,7 @@ wfind : ∀ X: ★. ∀ R: X ➔ X ➔ ★. (∀ x: X. Acc ·X ·R x) ➔
 }.
 ```
 
-## Generated Definitions
+## Generated definitions
 
 Given a data definition (using `Acc` above as an example), three additional definitions are generated.
 
@@ -169,7 +187,7 @@ Inside of a `μ f. acc @P { ... }` (again using induction on an `Acc ·X ·R` as
 The most common use case is changing an `acc : Type/f x` into an `Acc ·X ·R x` proper with `to/Acc -isType/f -x acc`.
 (Note that type applications to definitions can be omitted when inferrable but are included above for clarity.)
 
-## Tips and Tricks
+## Tips and tricks
 
 * Given a falsehood `void: ∀ X: ★. X`, *any* term that erases to `t` can be assigned *any* type `X` by
   <br/>`φ (void ·{void ≃ t}) - (void ·X) {|t|}`.
@@ -197,7 +215,7 @@ The most common use case is changing an `acc : Type/f x` into an `Acc ·X ·R x`
 | `‖[t, u]‖`   | `‖t‖` |
 | `‖t.1‖`, `‖t.2‖`    | `‖t‖` |
 
-## Typing Rules
+## Typing rules
 
 Sorting, kinding, typing: `Γ ⊢ 𝒌 : □` — `Γ ⊢ T : 𝒌` — `Γ ⊢ t : T`
 
