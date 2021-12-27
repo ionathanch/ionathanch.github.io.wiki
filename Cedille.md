@@ -95,7 +95,7 @@ subst : ∀ X: ★. ∀ x: X. ∀ y: X. ∀ P: X ➔ ★. ∀ p: {x ≃ y}. P x 
 -- Casting via an equality
 -- Given terms e: T, e', and equality p: {e ≃ e'},
 -- φ p - e {|e'|} erases to e' but has type T.
-Omega : {λ x. x ≃ λ x. x x} ➔ Unit
+Omega : {unit ≃ λ x. x x} ➔ Unit
 = λ p. [omega = φ p - unit {|λ x. x x|}] - omega omega.
 
 -- Ex falso quodlibet
@@ -124,7 +124,7 @@ accessible : ∀ X: ★. ∀ R: X ➔ X ➔ ★.
              ∀ x: X. ∀ y: X. R y x ➔ Acc ·X ·R x ➔ Acc ·X ·R y
 = Λ X. Λ R. Λ x. Λ y. λ r. λ accx.
 σ accx @(λ x': X. λ accx': Acc ·X ·R x'. {x' ≃ x} ➔ Acc ·X ·R y) {
-| acc -x' accy ➔ λ p. accy -y (ρ p - r)
+| acc -x accy ➔ λ p. accy -y (ρ p - r)
 } β<x>.
 -- Note that destructing something with an index doesn't unify
 -- the index outside of the destruction and inside of it,
@@ -138,13 +138,13 @@ accessible : ∀ X: ★. ∀ R: X ➔ X ➔ ★.
 -- Supposing inductive I, in Coq this would be an applied fixpoint
 -- (fix f (x: I) : P x := case x of | C a… ➔ e end) c
 -- (omitting inductive parameters and indices).
--- Notably, the type of f abstracts over the indices as well (see below)
+-- Notably, the type of f abstracts over the indices as well.
 wfind : ∀ X: ★. ∀ R: X ➔ X ➔ ★. (∀ x: X. Acc ·X ·R x) ➔
         ∀ P: X ➔ ★. (∀ x: X. (∀ y: X. R y x ➔ P y) ➔ P x) ➔
         ∀ x: X. P x
 = Λ X. Λ R. λ accessible. Λ P. λ ih. Λ x.
 μ wfind. (accessible -x) @(λ x: X. λ accx: Acc ·X ·R x. P x) {
-| acc -x' accy ➔ ih -x' (Λ y. λ r. wfind -y (accy -y r))
+| acc -x accy ➔ ih -x (Λ y. λ r. wfind -y (accy -y r))
 }.
 ```
 
