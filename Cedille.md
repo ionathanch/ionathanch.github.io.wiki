@@ -26,21 +26,27 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 
 ## Cedille navigation mode (Emacs)
 
+See [cedille-main-info](https://github.com/cedille/cedille.github.io/blob/master/info/cedille-info-main.info) for more commands and detailed explanations.
+
 | Command | Effect |
 | ------- | ------ |
-| `f`     | Sibling node (forward)  |
-| `b`     | Sibling node (backward) |
-| `a`     | Sibling node (first)    |
-| `e`     | Sibling node (last)     |
-| `p`     | Parent node             |
-| `n`     | Child node (prev. visited or first) |
-| `r`     | Next error              |
-| `R`     | Previous error          |
-| `t`     | First error             |
-| `T`     | Last error              |
-| `i`     | Toggle node info        |
-| `c`     | Toggle node context     |
-| `s`     | Toggle file summary     |
+| `f`/`b` | Sibling node (forward/backward) |
+| `a`/`e` | Sibling node (first/last) |
+| `p`/`n` | Parent/child node (prev. visited or first) |
+| `r`/`R` | Next/previous error |
+| `t`/`T` | First/last error    |
+| `i`     | Toggle node info    |
+| `c`     | Toggle node context |
+| `s`     | Toggle file summary |
+
+The below are interactive commands on nodes prefixed by `C-i`.
+
+| Command | Effect |
+| ------- | ------ |
+| `n`/`h` | Normalize (head normal) |
+| `u`     | Reduce |
+| `e`     | Erase  |
+| `r`/`R` | Clear (all) |
 
 ## Basic syntax
 
