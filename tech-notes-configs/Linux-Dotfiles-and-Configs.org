@@ -55,6 +55,15 @@ command! W execute 'w !sudo tee % > /dev/null' <bar> edit!
 (set-frame-font "Julia Mono" nil t)
 (setq-default cursor-type 'bar)
 (setq-default mouse-wheel-scroll-amount '(1 ((shift) . 1)))
+
+;; Agda configuration
+(load-file (let ((coding-system-for-read 'utf-8))
+                (shell-command-to-string "agda-mode locate")))
+
+;; Cedille configuration
+(setq cedille-path "<path to Cedille repo>")
+(add-to-list 'load-path cedille-path)
+(require 'cedille-mode)
 #+END_SRC
 
 ** ~.zshenv~
@@ -72,7 +81,7 @@ export LD_LIBRARY_PATH
 
 export EDITOR=/usr/bin/vim
 export BROWSER=/usr/bin/firefox-developer-edition
-# export IDRIS2_CG=racket
+export IDRIS2_INC_CGS=chez # or IDRIS2_CG=racket
 #+END_SRC
 
 ** ~.Xresources~
