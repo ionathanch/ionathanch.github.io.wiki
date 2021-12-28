@@ -26,6 +26,37 @@ vmap <C-X> "+d
 command! W execute 'w !sudo tee % > /dev/null' <bar> edit!
 #+END_SRC
 
+** ~.emacs~
+
+#+BEGIN_SRC elisp
+;; Sensible key bindings
+(global-set-key [backtab] 'auto-complete) ;; S-<tab>
+(global-set-key (kbd "C-f") 'isearch-forward)
+(define-key isearch-mode-map "\C-f" 'isearch-repeat-forward)
+(global-set-key (kbd "C-z") 'undo)
+(global-set-key (kbd "C-s") 'save-buffer)
+(global-set-key (kbd "C-S-s") 'write-file) ;; TODO: Make it open dialog box somehow
+(global-set-key (kbd "C-o") 'find-file)
+(global-set-key (kbd "C-a") 'mark-whole-buffer)
+(global-set-key (kbd "C-w") 'kill-buffer-and-window)
+(global-set-key (kbd "C-t") 'split-window-horizontally)
+(global-set-key (kbd "C-S-t") 'tab-new)
+(global-set-key (kbd "C-q") 'delete-frame)
+(global-set-key (kbd "C-n") 'make-frame-command)
+(global-set-key (kbd "ESC ESC ESC") 'keyboard-quit)
+
+;; https://stackoverflow.com/a/26484229/9270195
+(defadvice find-file-read-args (around find-file-read-args-always-use-dialog-box act)
+  "Simulate invoking menu item as if by the mouse; see `use-dialog-box'."
+  (let ((last-nonmenu-event nil))
+     ad-do-it))
+
+;; Other configurations
+(set-frame-font "Julia Mono" nil t)
+(setq-default cursor-type 'bar)
+(setq-default mouse-wheel-scroll-amount '(1 ((shift) . 1)))
+#+END_SRC
+
 ** ~.zshenv~
 
 #+BEGIN_SRC zsh
