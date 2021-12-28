@@ -86,12 +86,14 @@ export IDRIS2_INC_CGS=chez # or IDRIS2_CG=racket
 
 ** ~.Xresources~
 
+Use ~xrdb ~/.Xresources~ to reload.
+
 #+BEGIN_SRC ocaml
 ! set the XTerm terminal font
-XTerm*faceName:   Source Code Pro
+XTerm*faceName:   Fira Code
 XTerm*faceSize:   10
 ! set the URxvt terminal font
-URxvt.font:xft:   Source Code Pro:size=10
+URxvt.font:xft:   Fira Code:size=10
 #+END_SRC
 
 ** ~.i3/config~
