@@ -166,6 +166,6 @@ extra-arguments = --log-target=syslog
 - LaTeX: =texlive-most= (=-core=, =-bibtexextra=, =-latexextra=, =-fontsextra=, =-science=), =tllocalmgr-git= (AUR)
 - Peripheries: =manjaro-printer=, =system-config-printer=, =networkmanager=, =pulseaudio=, =alsaequal= (AUR), =android-file-transfer=
 - Utilities: =rsync=, =rlwrap=, =earlyoom=, =neofetch=, =smartmontools=, =lm_sensors=, =lightdm-settings=, =yay= (AUR)
-- Fonts: =adobe-source-{code, sans, serif}-pro-fonts=, =ttf-fira-code=, =noto-fonts-cjk=, =noto-fonts-emoji=, =ttf-meslo= (AUR)
+- Fonts: =ttf-dejavu=, =ttf-fira-code=, =adobe-source-{code, sans, serif}-pro-fonts=, =noto-fonts-cjk=, =noto-fonts-emoji=, =ttf-juliamono= (AUR), =ttf-meslo= (AUR), =ttf-ms-fonts= (AUR)
 - iBus: =ibus=, =ibus-libpinyin=, =ibus-m17n=, =ibus-table-others= (AUR)
 - KDE Plasma: =plasma-desktop=, =kde-gtk-config=, =kmix=, =kscreen=, =kimtoy=, =powerdevil=, =bluedevil=, =plasma-nm=, =spectacle=
