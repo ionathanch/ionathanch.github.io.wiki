@@ -1,7 +1,7 @@
 These are all prefixed with =$mod=.
 
 Notation:
-- *Uppercase*: Shift
+- *Bold uppercase*: Shift
 - =^=: Ctrl
 - =#=: naturals
 - =*=: custom keybindings
