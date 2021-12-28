@@ -11,7 +11,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | for<u>**a**</u>ll         | ∀ |
 | <u>**s**</u>tar           | ★ |
 | period<u>**.**</u>        | · |
-| <u>**f**</u>uck if I know | ◂ |
+| <u>**f**</u>orward (?)    | ◂ |
 | <u>**k**</u>              | 𝒌 |
 | **=**                     | ≃ |
 | <u>**i**</u>ntersection   | ι |
