@@ -111,13 +111,13 @@ J : ∀ X: ★. ∀ x: X. ∀ P: (Π y: X. {x ≃ y} ➔ ★).
 -- We wish to use J to prove this, and J requires a motive P'.
 -- θ<y p> then abstracts the desired type over these variables,
 -- creating the motive (λ y: X. λ p: {x ≃ y}. P x ➔ P y) (p is unused),
--- then applies the motive to (J ·X -x).
--- Without θ, this would be written as J ·X -x ·P' (Λ T. Λ t. λ px. px) -y -p,
+-- then applies the motive to (J -x).
+-- Without θ, this would be written as J -x ·P' (Λ T. Λ t. λ px. px) -y -p,
 -- which would be a lot more tedious to write with P' explicitly stated,
 -- especially since the abstracted types X and {x ≃ y}
 -- syntactically need to be written out in full.
 subst : ∀ X: ★. ∀ x: X. ∀ y: X. ∀ P: X ➔ ★. ∀ p: {x ≃ y}. P x ➔ P y
-= Λ X. Λ x. Λ y. Λ P. Λ p. θ<y p> (J ·X -x) (Λ T. Λ t. λ px. px) -y -p.
+= Λ X. Λ x. Λ y. Λ P. Λ p. θ<y p> (J -x) (Λ T. Λ t. λ px. px) -y -p.
 
 -- Casting via an equality
 -- Given terms e: T, e', and equality p: {e ≃ e'},
