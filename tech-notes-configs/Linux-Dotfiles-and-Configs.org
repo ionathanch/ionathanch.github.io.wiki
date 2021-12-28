@@ -161,11 +161,11 @@ extra-arguments = --log-target=syslog
 
 ** Select installed programs
 
-- Applications (1): =firefox-developer-edition=, =gvim=, =code=, =okular=, =nextcloud-client=, =gnucash=, =gnumeric=, =zotero= (AUR)
-- Applications (2): =minecraft-launcher= (AUR), =steam-manjaro=, =inkscape=, =glimpse= (AUR), =zoom= (AUR), =transmission-qt=, =peek=
+- Applications (1): =firefox-developer-edition=, =gvim=, =emacs=, =code=, =okular=, =evince=, =nextcloud-client=, =gnucash=, =gnumeric=, =zotero= (AUR), =filezilla=
+- Applications (2): =minecraft-launcher= (AUR), =mumble=, =steam-manjaro=, =inkscape=, =gimp=, =zoom= (AUR), =transmission-qt=, =peek=
 - LaTeX: =texlive-most= (=-core=, =-bibtexextra=, =-latexextra=, =-fontsextra=, =-science=), =tllocalmgr-git= (AUR)
 - Peripheries: =manjaro-printer=, =system-config-printer=, =networkmanager=, =pulseaudio=, =alsaequal= (AUR), =android-file-transfer=
 - Utilities: =rsync=, =rlwrap=, =earlyoom=, =neofetch=, =smartmontools=, =lm_sensors=, =lightdm-settings=, =yay= (AUR)
 - Fonts: =ttf-dejavu=, =ttf-fira-code=, =adobe-source-{code, sans, serif}-pro-fonts=, =noto-fonts-cjk=, =noto-fonts-emoji=, =ttf-juliamono= (AUR), =ttf-meslo= (AUR), =ttf-ms-fonts= (AUR)
 - iBus: =ibus=, =ibus-libpinyin=, =ibus-m17n=, =ibus-table-others= (AUR)
-- KDE Plasma: =plasma-desktop=, =kde-gtk-config=, =kmix=, =kscreen=, =kimtoy=, =powerdevil=, =bluedevil=, =plasma-nm=, =spectacle=
+- KDE Plasma: =plasma-desktop=, =kde-gtk-config=, =kmix=, =kscreen=, =kimtoy=, =powerdevil=, =bluedevil=, =plasma-nm=, =spectacle=, =k3b=
