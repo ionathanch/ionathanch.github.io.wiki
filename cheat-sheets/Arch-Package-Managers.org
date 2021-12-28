@@ -1,5 +1,5 @@
 ** Pacman
-
+These /must/ be run with ~sudo~.
 | Command                        | Description                                                   |
 |--------------------------------+---------------------------------------------------------------|
 | ~pacman -Syu [package]~        | Sync, refresh, upgrade, install                               |
@@ -10,7 +10,7 @@
 | ~pacman -Qttdq | pacman -Rs -~ | Remove recursively all (optional) orphan dependencies quietly |
 
 ** Pamac
-
+These should /not/ be run with ~sudo~.
 | Command                      | Description                                            |
 |------------------------------+--------------------------------------------------------|
 | ~pamac search (-a) [string]~ | Search Manjaro repo (and AUR)                          |
@@ -19,3 +19,12 @@
 | ~pamac upgrade (-a)~         | Upgrade packages installed from Manjaro repo (and AUR) |
 | ~pamac remove [package]~     | Uninstall package                                      |
 | ~pamac remove -o~            | Uninstall orphaned packages                            |
+
+** Yay
+These should /not/ be run with ~sudo~.
+| Command              | Description                                  |
+|----------------------+----------------------------------------------|
+| ~yay~                | Upgrade packages                             |
+| ~yay [package]~      | Upgrade and install package                  |
+| ~yay -Rns [package]~ | Remove package, configs, unused dependencies |
+| ~yay -Yc~            | Remove unused dependencies                   |
