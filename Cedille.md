@@ -4,29 +4,35 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 
 | Mnemonic | Character |
 | -------- |:---------:|
-| <u>**h**</u>ole           | ● |
-| <u>**l**</u>ambda         | λ |
-| <u>**L**</u>ambda         | Λ |
-| <u>**r**</u>ight arrow    | ➔ |
-| <b>-</b>⊳                 | ➾ |
-| <u>**P**</u>i             | Π |
-| for<u>**a**</u>ll         | ∀ |
-| <u>**s**</u>tar           | ★ |
-| <u>**B**</u>ox            | □ |
-| period<u>**.**</u>        | · |
-| <u>**f**</u>orward (?)    | ◂ |
-| <u>**k**</u>              | 𝒌 |
-| **=**                     | ≃ |
-| <u>**i**</u>ntersection   | ι |
-| <u>**b**</u>eta           | β |
-| <u>**R**</u>ho            | ρ |
-| <u>**F**</u>i             | φ |
-| <u>**d**</u>elta          | δ |
-| <u>**t**</u>heta          | θ |
-| <u>**m**</u>u             | μ |
-| <u>**c**</u>ase           | σ |
-| wh<u>**y**</u>            | ς |
-| <u>**x**</u>              | χ |
+| <u>**h**</u>ole          | ● |
+| <u>**l**</u>ambda        | λ |
+| <u>**L**</u>ambda        | Λ |
+| <u>**r**</u>ight, –**>** | ➔ |
+| <b>-</b>⊳                | ➾ |
+| <u>**P**</u>i            | Π |
+| for<u>**a**</u>ll        | ∀ |
+| <u>**s**</u>tar          | ★ |
+| <u>**B**</u>ox           | □ |
+| period<u>**.**</u>       | · |
+| <u>**f**</u>orward (?)   | ◂ |
+| <u>**k**</u>             | 𝒌 |
+| **=**                    | ≃ |
+| <u>**i**</u>ntersection  | ι |
+| <u>**b**</u>eta          | β |
+| <u>**R**</u>ho           | ρ |
+| <u>**F**</u>i            | φ |
+| <u>**d**</u>elta         | δ |
+| <u>**t**</u>heta         | θ |
+| <u>**m**</u>u            | μ |
+| <u>**c**</u>ase          | σ |
+| wh<u>**y**</u>           | ς |
+| <u>**x**</u>             | χ |
+
+<!-- Some deprecated characters (excluding those related to lifting):
+∃: https://github.com/cedille/cedille/commit/8b054456d2db568d487c837b71f7c56955dd3841#diff-95982b3b7189dd3cc94b0d2b68b92b02fc5170cfea67483f0fdfa08c9c13420dR493
+ω: https://github.com/cedille/cedille/commit/12c42e7e9dd7cf753cca119b6d967d874223a1c6#diff-95982b3b7189dd3cc94b0d2b68b92b02fc5170cfea67483f0fdfa08c9c13420dR484
+≅: https://github.com/cedille/cedille/commit/136ac86e1b3986440813278e22dacd9dd044c842#diff-95982b3b7189dd3cc94b0d2b68b92b02fc5170cfea67483f0fdfa08c9c13420dR484
+-->
 
 ## Cedille navigation mode (Emacs)
 
