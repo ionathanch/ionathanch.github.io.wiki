@@ -5,6 +5,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | Mnemonic | Character |
 | -------- |:---------:|
 | <u>**h**</u>ole          | ● |
+| period<u>**.**</u>       | · |
 | <u>**l**</u>ambda        | λ |
 | <u>**L**</u>ambda        | Λ |
 | <u>**r**</u>ight, –**>** | ➔ |
@@ -13,19 +14,18 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | for<u>**a**</u>ll        | ∀ |
 | <u>**s**</u>tar          | ★ |
 | <u>**B**</u>ox           | □ |
-| period<u>**.**</u>       | · |
 | <u>**f**</u>orward (?)   | ◂ |
 | <u>**k**</u>             | 𝒌 |
 | **=**                    | ≃ |
-| <u>**i**</u>ntersection  | ι |
 | <u>**b**</u>eta          | β |
 | <u>**R**</u>ho           | ρ |
 | <u>**F**</u>i            | φ |
 | <u>**d**</u>elta         | δ |
-| <u>**t**</u>heta         | θ |
+| wh<u>**y**</u>           | ς |
+| <u>**i**</u>ntersection  | ι |
 | <u>**m**</u>u            | μ |
 | <u>**c**</u>ase          | σ |
-| wh<u>**y**</u>           | ς |
+| <u>**t**</u>heta         | θ |
 | <u>**x**</u>             | χ |
 
 <!-- Some deprecated characters (excluding those related to lifting):
