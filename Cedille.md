@@ -8,6 +8,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | <u>**l**</u>ambda         | λ |
 | <u>**L**</u>ambda         | Λ |
 | <u>**r**</u>ight arrow    | ➔ |
+| <b>-</b>⊳                 | ⇒ |
 | for<u>**a**</u>ll         | ∀ |
 | <u>**s**</u>tar           | ★ |
 | period<u>**.**</u>        | · |
@@ -51,13 +52,13 @@ The below are interactive commands on nodes prefixed by `C-i`.
 
 ## Basic syntax
 
-| Function shape        | Quantification | Abstraction | Application |
-| --------------------- | -------------- | ----------- | ----------- |
-| Type to type          | `Π x: 𝒌. 𝒌`    | `λ X: 𝒌. U` | `T ·U`      |
-| Term to type          | `Π x: T. 𝒌`    | `λ x: T. U` | `T  e`      |
-| Type to term (erased) | `∀ X: 𝒌. U`    | `Λ X: 𝒌. e` | `t ·U`      |
-| Term to term (erased) | `∀ x: T. U`    | `Λ x: T. e` | `t -e`      |
-| Term to term          | `Π x: T. U`    | `λ x: T. e` | `t  e`      |
+| Function shape        | Dependent   | Nondependent | Abstraction | Application |
+| --------------------- | ----------- | ------------ | ----------- | ----------- |
+| Type to type          | `Π x: 𝒌. 𝒌` | `𝒌 ➔ 𝒌`      | `λ X: 𝒌. U` | `T ·U`      |
+| Term to type          | `Π x: T. 𝒌` | `T ➔ 𝒌`      | `λ x: T. U` | `T  e`      |
+| Type to term (erased) | `∀ X: 𝒌. U` | ⸻          | `Λ X: 𝒌. e` | `t ·U`      |
+| Term to term (erased) | `∀ x: T. U` | `T ➾ U`      | `Λ x: T. e` | `t -e`      |
+| Term to term          | `Π x: T. U` | `T ➔ U`      | `λ x: T. e` | `t  e`      |
 
 Note: It appears that type applications can be left out and inferred, but not implicit term applications.
 
@@ -122,8 +123,8 @@ subst : ∀ X: ★. ∀ x: X. ∀ y: X. ∀ P: X ➔ ★. ∀ p: {x ≃ y}. P x 
 -- Casting via an equality
 -- Given terms e: T, e', and equality p: {e ≃ e'},
 -- φ p - e {|e'|} erases to e' but has type T.
-Omega : {unit ≃ λ x. x x} ➔ Unit
-= λ p. [omega = φ p - unit {|λ x. x x|}] - omega omega.
+Omega : {unit ≃ λ x. x x} ➾ Unit
+= Λ p. [omega = φ p - unit {|λ x. x x|}] - omega omega.
 
 -- Ex falso quodlibet
 -- Given an equality p: {e ≃ e'} of Böhm-separable terms,
