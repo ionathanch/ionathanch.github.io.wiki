@@ -9,8 +9,10 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | <u>**L**</u>ambda         | Λ |
 | <u>**r**</u>ight arrow    | ➔ |
 | <b>-</b>⊳                 | ➾ |
+| <u>**P**</u>i               | Π |
 | for<u>**a**</u>ll         | ∀ |
 | <u>**s**</u>tar           | ★ |
+| <u>**B**</u>ox            | □ |
 | period<u>**.**</u>        | · |
 | <u>**f**</u>orward (?)    | ◂ |
 | <u>**k**</u>              | 𝒌 |
@@ -23,6 +25,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | <u>**t**</u>heta          | θ |
 | <u>**m**</u>u             | μ |
 | <u>**c**</u>ase           | σ |
+| wh<u>**y**</u>            | ς |
 | <u>**x**</u>              | χ |
 
 ## Cedille navigation mode (Emacs)
