@@ -9,7 +9,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | <u>**L**</u>ambda         | Λ |
 | <u>**r**</u>ight arrow    | ➔ |
 | <b>-</b>⊳                 | ➾ |
-| <u>**P**</u>i               | Π |
+| <u>**P**</u>i             | Π |
 | for<u>**a**</u>ll         | ∀ |
 | <u>**s**</u>tar           | ★ |
 | <u>**B**</u>ox            | □ |
@@ -245,7 +245,7 @@ The below are only the kinding and typing rules for equality and intersection.
 ────────────────
 Γ ⊢ t₁ ≃ t₂ : ★
 
-Γ ⊢ u    ‖t₁‖ ≡ ‖t₂‖
+Γ ⊢ u    ‖t₁‖ ≅ ‖t₂‖
 ────────────────────
 Γ ⊢ β{|u|} : t₁ ≃ t₂
 
@@ -257,7 +257,7 @@ The below are only the kinding and typing rules for equality and intersection.
 ───────────────────────────────
 Γ ⊢ φ p - t₁ {|t₂|} : T
 
-Γ ⊢ p : {t₁ ≃ t₂}    ‖t₁‖ ≢ ‖t₂‖
+Γ ⊢ p : {t₁ ≃ t₂}    ‖t₁‖ ≇ ‖t₂‖
 ────────────────────────────────
 Γ ⊢ δ - p : T
 
@@ -265,7 +265,7 @@ The below are only the kinding and typing rules for equality and intersection.
 ────────────────────────────
 Γ ⊢ ι x: T. U : ★
 
-Γ ⊢ t : T    Γ ⊢ u : U[x ↦ t]    ‖t‖ ≡ ‖u‖
+Γ ⊢ t : T    Γ ⊢ u : U[x ↦ t]    ‖t‖ ≅ ‖u‖
 ──────────────────────────────────────────
 Γ ⊢ [t, u] : ι x: T. U
 
