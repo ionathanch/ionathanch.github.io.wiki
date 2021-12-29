@@ -8,7 +8,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 | <u>**l**</u>ambda         | λ |
 | <u>**L**</u>ambda         | Λ |
 | <u>**r**</u>ight arrow    | ➔ |
-| <b>-</b>⊳                 | ⇒ |
+| <b>-</b>⊳                 | ➾ |
 | for<u>**a**</u>ll         | ∀ |
 | <u>**s**</u>tar           | ★ |
 | period<u>**.**</u>        | · |
