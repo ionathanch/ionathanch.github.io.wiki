@@ -88,7 +88,7 @@ Note that directory names with spaces need to be quoted /and/ have the spaces es
 # Using SCP to copy files (recursive, port 23)
 $ scp -r <file> <username>.your-storagebox.de:<destination>
 # Using rsync over SSH to copy files (archive, verbose, progress, partial)
-$ rsync -avP <directory> <username>.your-storagebox.de:<destination>
+$ rsync -avhP <directory> <username>.your-storagebox.de:<destination>
 # Logging into SFTP over SSH
 $ sftp <username>.your-storagebox.de
 #+END_SRC
