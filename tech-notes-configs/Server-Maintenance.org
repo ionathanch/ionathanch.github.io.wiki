@@ -82,6 +82,7 @@ HOST <username>.your-storagebox.de
 #+END_SRC
 
 The following commands omit the port and username.
+Note that directory names with spaces need to be quoted /and/ have the spaces escaped.
 
 #+BEGIN_SRC sh
 # Using SCP to copy files (recursive, port 23)
