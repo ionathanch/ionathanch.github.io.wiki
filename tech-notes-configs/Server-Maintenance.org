@@ -73,7 +73,7 @@ To     Action    From
 
 To access via SSH key, copy public key to ~<username>@<username>.your-storagebox.de:.ssh/authorized_keys~.
 
-For convenience, set the username and port for this host:
+For convenience, set the username and port for this host in =~/.ssh/config=:
 
 #+BEGIN_SRC ini
 HOST <username>.your-storagebox.de
