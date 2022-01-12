@@ -82,6 +82,12 @@ Unit ◂ ★
 unit : Unit
 = Λ X. λ x. x.
 
+-- Declare abstracted kind (pattern-matching style)
+-- With the □ sort, this would be equivalent to
+--   𝒌 : (Unit ➔ ★) ➔ Unit ➔ □
+--   = λ F: Unit ➔ ★. λ u: Unit. F u ➔ ★.
+𝒌 (F: Unit ➔ ★) (u: Unit) = F u ➔ ★.
+
 -- Local definitions
 true : ∀ X: ★. X ➔ X ➔ X
 = Λ X. λ x.
