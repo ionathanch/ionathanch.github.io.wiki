@@ -1,1 +1,3 @@
+#+BEGIN_COMMENT
 [[ionchypedia-left.svg]]
+#+END_COMMENT
