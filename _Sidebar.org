@@ -16,6 +16,7 @@
 - [[i3 keybindings|i3-keybindings]]
 - [[Jekyll|jekyll]]
 - [[Cedille|cedille]]
+- [[Hyperlink blues|hyperlink-blues]]
 
 *** Uncategorized
 - [[Packing checklist|packing-checklist]]
