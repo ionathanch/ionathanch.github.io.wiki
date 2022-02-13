@@ -10,7 +10,7 @@ Mozilla's blog post [Why are hyperlinks blue?](https://blog.mozilla.org/en/inter
 | [stackoverflow.com](https://stackoverflow.com) | `#0A95FF` | ![image](https://user-images.githubusercontent.com/20797411/153728476-60bbe34c-8e3c-4531-8a16-0b9c914ffecc.png) |
 | [reddit.com](https://reddit.com) | `#0079D3` | ![image](https://user-images.githubusercontent.com/20797411/153728527-e23a4f26-2678-4640-85a5-b799f409eac4.png) |
 | [old.reddit.com](https://old.reddit.com) | `#0000FF` | ![image](https://user-images.githubusercontent.com/20797411/153728554-9182ff1f-faf6-4b7e-a890-a8ac4983cb8a.png) | OG blue! |
-| [libgen.{rs,is,st}](https://libgen.st) | `#0000EE` | ![image](https://user-images.githubusercontent.com/20797411/153728647-63fbd4c1-593b-4854-b294-380a8d5880dd.png) |
+| [arXiv.org](https://arxiv.org), [libgen.{rs,is,st}](https://libgen.st) | `#0000EE` | ![image](https://user-images.githubusercontent.com/20797411/153728647-63fbd4c1-593b-4854-b294-380a8d5880dd.png) |
 | [eff.org](https://eff.org) | `#4B6A88` | ![image](https://user-images.githubusercontent.com/20797411/153728726-50586285-8eee-41cd-9ed7-98b4039cfab4.png) |
 | [racket-lang.org](https://racket-lang.org) | `#0077AA` | ![image](https://user-images.githubusercontent.com/20797411/153728806-e1f877c5-2287-4d43-8c5a-29415ae6cc1e.png) |
 | [ctan.org](https://ctan.org) | `#424285` | ![image](https://user-images.githubusercontent.com/20797411/153728855-ccaf3330-b2c4-47f1-94cb-b02fe35713ca.png) | Lowest amount of blue in this list |
