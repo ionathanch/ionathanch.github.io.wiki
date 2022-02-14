@@ -16,3 +16,5 @@ Mozilla's blog post [Why are hyperlinks blue?](https://blog.mozilla.org/en/inter
 | [ctan.org](https://ctan.org) | `#424285` | ![image](https://user-images.githubusercontent.com/20797411/153728855-ccaf3330-b2c4-47f1-94cb-b02fe35713ca.png) | Lowest amount of blue in this list |
 | [discord.com](https://discord.com) | `#00AFF4` | ![image](https://user-images.githubusercontent.com/20797411/153728933-16116fa2-81a1-4da8-818d-67191a082519.png) |
 | [slack.com](https://slack.com) | `#1264A3` | ![image](https://user-images.githubusercontent.com/20797411/153729015-097360a5-872d-47d4-8286-a6b917c7c07b.png) |
+| [lobste.rs](https://lobste.rs) | `#1C59D1` | ![image](https://user-images.githubusercontent.com/20797411/153782292-0f6fa75a-5d1a-4cd3-afb5-58d630ad601d.png) |
+| [discourse.org](https://discourse.org), [zulipchat.com](https://zulipchat.com) | `#0088cc` | ![image](https://user-images.githubusercontent.com/20797411/153782374-175e0025-1d89-41de-9dc3-dbdbeb162557.png) |
