@@ -1,5 +1,6 @@
 ** Scarf
 
+#+ATTR_HTML: width="200px"
 [[scarf.jpg]]
 
 - Yarn: [[https://briggsandlittle.com/product/regal/][Briggs & Little - Regal 2-ply]] in plum (col 58, lot 104)
@@ -10,6 +11,7 @@
 
 ** Tuque
 
+#+ATTR_HTML: width="200px"
 [[tuque.jpg]]
 
 - Yarn: [[http://www.customwoolenmills.com/wool_shop/wool_yarn/mule_spinner_yarn/2-Ply/mule_spinner_2-Ply_100_wool_standard_dyed_skeins][Custom Woolen Mills - Mule Spinner 2-ply]] in golden harvest yellow (col D12H2, lot 01)
