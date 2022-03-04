@@ -1,6 +1,6 @@
 ## Scarf
 
-<img src="../uncategorized/scarf.jpg" width="25%"/>
+<img src="uncategorized/scarf.jpg" width="25%"/>
 
 - Yarn: [Briggs & Little - Regal 2-ply](https://briggsandlittle.com/product/regal/) in plum (col 58, lot 104)
 - Amount: 1 skein - 113 g/4 oz., 248 m/272 yd.
@@ -10,7 +10,7 @@
 
 ## Tuque
 
-<img src="../uncategorized/tuque.jpg" width="25%"/>
+<img src="uncategorized/tuque.jpg" width="25%"/>
 
 - Yarn: [Custom Woolen Mills - Mule Spinner 2-ply](http://www.customwoolenmills.com/wool_shop/wool_yarn/mule_spinner_yarn/2-Ply/mule_spinner_2-Ply_100_wool_standard_dyed_skeins) in golden harvest yellow (col D12H2, lot 01)
 - Amount: 0.59 skeins - 66 g/2.36 oz., 117 m/128 yd.
