@@ -1,4 +1,5 @@
 #+BEGIN_COMMENT
 [[ionchypedia.svg]]
-[[ionchypedia-left.svg]]
 #+END_COMMENT
+
+[[ionchypedia-left.svg]]
