@@ -26,10 +26,18 @@
 
 > **Keytop Labels.** Where possible, keytop labels have been unified with other symbols of like appearance—for example, U+21E7 upwards white arrow to indicate the Shift key. While symbols such as U+2318 place of interest sign and U+2388 helm symbol are generic symbols that have been adapted to use on keytops, other symbols specifically follow ISO/IEC 9995-7.
 
+> This block contains a large number of symbols from ISO/IEC 9995-7:1994, Information technology—Keyboard layouts for text and office systems—Part 7: Symbols used to represent functions.
+
+
 ```
 ⌘⎈ 
 ⌤⌥⌦⌧⌨⌫
 ⏎⏏
+```
+
+```
+⎀⎁⎂⎃⎄⎅⎆⎇⎈⎉⎊⎋⎌
+⎖⎗⎘⎙⎚
 ```
 
 > **Floor and Ceiling.** The floor and ceiling symbols encoded at U+2308..U+230B are tall, narrow mathematical delimiters.
@@ -116,15 +124,9 @@ the preferred shapes for User Interface purposes, rather than the similar geomet
 ⌚⌛⏩⏪⏫⏬⏭⏮⏯⏰⏱⏲⏳⏴⏵⏶⏷⏸⏹⏺
 ```
 
-> **Standards.** This block contains a large number of symbols from ISO/IEC 9995-7:1994, Information technology—Keyboard layouts for text and office systems—Part 7: Symbols used to represent functions.
-
-```
-⎀⎁⎂⎃⎄⎅⎆⎇⎈⎉⎊⎋⎌
-⎖⎗⎘⎙⎚
-```
 ##### Miscellaneous Technical not mentioned
 
-*Miscellaneous technical*
+*Miscellaneous technical.*
 ```
 ⌀⌁⌂⌃⌄⌅⌆⌇
 ⌐⌑⌒⌓⌔⌕⌖⌗⌙
@@ -132,22 +134,22 @@ the preferred shapes for User Interface purposes, rather than the similar geomet
 ⏍⏢⏤⏥⏦⏧⏿
 ```
 
-*Chemistry symbols*
+*Chemistry symbols.*
 ```
 ⌬⏣
 ```
 
-*Drafting symbols*
+*Drafting symbols.*
 ```
 ⌭⌮⌯⌰⌱⌲⌳⌴⌵
 ```
 
-*Graphics for control codes*
+*Graphics for control codes.*
 ```
 ⍻⍽⍾⍿
 ```
 
-*Terminal characters*
+*Terminal characters.*
 ```
 ⎷
 ⎸
@@ -155,7 +157,35 @@ the preferred shapes for User Interface purposes, rather than the similar geomet
 ⎺⎻⎼⎽
 ```
 
-*Power symbols*
+*Power symbols.*
 ```
 ⏻⏼⏽⏾
+```
+
+#### Optical Character Recognition: U+2440–U+245F
+
+> This block includes those symbolic characters of the OCR-A character set that do not correspond to ASCII characters, as well as magnetic ink character recognition (MICR) symbols used in check processing.
+
+```
+⑀⑁⑂⑃⑄⑅⑆⑇⑈⑉⑊ 	
+```
+
+#### Symbols for Legacy Computing: U+1FB00-U+1FBFF
+
+> Most of the symbols in this block are semi-graphics: block-style symbols which can be combined to simulate an all-points-addressable graphic display. Many platforms used these semi-graphic characters to support a graphics mode: small blocks that would be plotted at various coordinates, resulting in the appropriate full-sized block character consisting of the necessary “on” and “off” blocks. Other symbols in the Symbols for Legacy Computing block include box drawing and shading characters, and miscellaneous arrows and stick figures. In the teletext specification, symbols in this group can be displayed either with cells joined together or with a narrow space between cells.
+The Symbols for Legacy Computing block also includes clones of the ASCII digits 0 through 9 (U+1FBF0..U+1FBF9), styled as upright seven-segment digits that were often used in Atari 16-bit applications for game scores.
+
+*Terminal graphic characters.*
+```
+🮰🮱🮲🮳🮹🮺🮻🮼🮽🮾🮿🯀🯁🯂🯃🯄🯅🯆🯇🯈🯉🯊
+```
+
+*Arrows.*
+```
+🮴🮵🮶🮷🮸
+```
+
+*Segmented digits.*
+```
+🯰🯱🯲🯳🯴🯵🯶🯷🯸🯹
 ```
