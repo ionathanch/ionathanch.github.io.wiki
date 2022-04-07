@@ -16,8 +16,11 @@
 - [[i3 keybindings|i3-keybindings]]
 - [[Jekyll|jekyll]]
 - [[Cedille|cedille]]
+
+*** Lists
+- [[Packing checklist|packing-checklist]]
 - [[Hyperlink blues|hyperlink-blues]]
+- [[Excerpts from the Unicode Standard, Version 14.0|Excerpts-from-the-Unicode-Standard,-Version-14.0]]
 
 *** Uncategorized
-- [[Packing checklist|packing-checklist]]
 - [[Knitwork|knitwork]]
