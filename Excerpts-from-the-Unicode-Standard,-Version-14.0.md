@@ -175,6 +175,44 @@ the preferred shapes for User Interface purposes, rather than the similar geomet
 > Most of the symbols in this block are semi-graphics: block-style symbols which can be combined to simulate an all-points-addressable graphic display. Many platforms used these semi-graphic characters to support a graphics mode: small blocks that would be plotted at various coordinates, resulting in the appropriate full-sized block character consisting of the necessary “on” and “off” blocks. Other symbols in the Symbols for Legacy Computing block include box drawing and shading characters, and miscellaneous arrows and stick figures. In the teletext specification, symbols in this group can be displayed either with cells joined together or with a narrow space between cells.
 The Symbols for Legacy Computing block also includes clones of the ASCII digits 0 through 9 (U+1FBF0..U+1FBF9), styled as upright seven-segment digits that were often used in Atari 16-bit applications for game scores.
 
+*Block mosaic terminal graphic characters.*
+```
+🬀🬁🬂🬃🬄🬅🬆🬇🬈🬉🬊🬋🬌🬍🬎🬏
+🬐🬑🬒🬓🬔🬕🬖🬗🬘🬙🬚🬛🬜🬝🬞🬟
+🬠🬡🬢🬣🬤🬥🬦🬧🬨🬩🬪🬫🬬🬭🬮🬯
+🬰🬱🬲🬳🬴🬵🬶🬷🬸🬹🬺🬻
+```
+
+*Smooth mosaic terminal graphic characters.*
+```
+🬼🬽🬾🬿
+🭀🭁🭂🭃🭄🭅🭆🭇🭈🭉🭊🭋🭌🭍🭎🭏
+🭐🭑🭒🭓🭔🭕🭖🭗🭘🭙🭚🭛🭜🭝🭞🭟
+🭠🭡🭢🭣🭤🭥🭦🭧🭨🭩🭪🭫🭬🭭🭮🭯
+🮚🮛
+```
+
+*Block elements.*
+```
+🭰🭱🭲🭳🭴🭵🭶🭷🭸🭹🭺🭻🭼🭽🭾🭿🮀🮁🮂🮃🮄🮅🮆🮇🮈🮉🮊🮋
+```
+
+*Shade characters.*
+```
+🮌🮍🮎🮏🮐🮑🮒🮔
+🮜🮝🮞🮟
+```
+
+*Fill characters.*
+```
+🮕🮖🮗🮘🮙
+```
+
+*Character cell diagonals.*
+```
+🮠🮡🮢🮣🮤🮥🮦🮧🮨🮩🮪🮫🮬🮭🮮🮯
+```
+
 *Terminal graphic characters.*
 ```
 🮰🮱🮲🮳🮹🮺🮻🮼🮽🮾🮿🯀🯁🯂🯃🯄🯅🯆🯇🯈🯉🯊
