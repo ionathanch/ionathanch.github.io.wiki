@@ -189,3 +189,26 @@ The Symbols for Legacy Computing block also includes clones of the ASCII digits 
 ```
 🯰🯱🯲🯳🯴🯵🯶🯷🯸🯹
 ```
+
+### 22.8 Geometrical Symbols
+
+#### Box Drawing and Block Elements
+
+> **Box Drawing.** The Box Drawing block (U+2500..U+257F) contains a collection of graphic compatibility characters that originate in legacy standards in use prior to 1990 and that are intended for drawing boxes of various shapes and line widths for user interface components in character-cell-based graphic systems. <p> The “light,” “heavy,” and “double” attributes for some of these characters reflect the fact that the original sets often had a two-way distinction, between a light versus heavy line or a single versus double line, and included sufficient pieces to enable construction of graphic boxes with distinct styles that abutted each other in display.
+```
+─━│┃┄┅┆┇┈┉┊┋┌┍┎┏
+┐┑┒┓└┕┖┗┘┙┚┛├┝┞┟
+┠┡┢┣┤┥┦┧┨┩┪┫┬┭┮┯
+┰┱┲┳┴┵┶┷┸┹┺┻┼┽┾┿
+╀╁╂╃╄╅╆╇╈╉╊╋╌╍╎╏
+═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟
+╠╡╢╣╤╥╦╧╨╩╪╫╬╭╮╯
+╰╱╲╳╴╵╶╷╸╹╺╻╼╽╾╿
+```
+
+> **Block Elements.** The Block Elements block (U+2580..U+259F) contains another collection of graphic compatibility characters. Unlike the box drawing characters, the legacy block elements are designed to fill some defined fraction of each display cell or to fill each display
+cell with some defined degree of shading. These elements were used to create crude graphic displays in terminals or in terminal modes on displays where bit-mapped graphics were unavailable.
+```
+▀▁▂▃▄▅▆▇█▉▊▋▌▍▎▏
+▐░▒▓▔▕▖▗▘▙▚▛▜▝▞▟ 
+```
