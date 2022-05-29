@@ -96,6 +96,14 @@ XTerm*faceSize:   10
 URxvt.font:xft:   Fira Code:size=10
 #+END_SRC
 
+** ~.ssh/config
+
+#+BEGIN_SRC sshconfig
+HOST <host>
+  USER <user>
+  PORT <port>
+#+END_SRC
+
 ** ~.i3/config~
 
 Use ~$mod+Shift+c~ to reload.
