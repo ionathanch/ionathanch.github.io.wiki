@@ -170,10 +170,11 @@ extra-arguments = --log-target=syslog
 ** ~/etc/environment~
 
 #+BEGIN_SRC sh
-# https://wiki.archlinux.org/title/IBus#Integration
-GTK_IM_MODULE=ibus
-QT_IM_MODULE=ibus
-XMODIFIERS=@im=ibus
+# fcitx: https://wiki.archlinux.org/title/Fcitx5#Integration
+# ibus: https://wiki.archlinux.org/title/IBus#Integration
+GTK_IM_MODULE=fcitx
+QT_IM_MODULE=fcitx
+XMODIFIERS=@im=fcitx
 
 # https://wiki.archlinux.org/title/Uniform_look_for_Qt_and_GTK_applications#Consistent_file_dialog
 GTK_USE_PORTAL=1
@@ -192,5 +193,6 @@ QT_QPA_PLATFORMTHEME=qt5ct
 - Utilities: =rsync=, =rlwrap=, =earlyoom=, =neofetch=, =smartmontools=, =lm_sensors=, =lightdm-settings=, =yay= (AUR)
 - Fonts: =ttf-dejavu=, =ttf-fira-code=, =adobe-source-{code, sans, serif}-pro-fonts=, =noto-fonts-cjk=, =noto-fonts-emoji=, =ttf-juliamono= (AUR), =ttf-meslo= (AUR), =ttf-ms-fonts= (AUR)
 - iBus: =ibus=, =ibus-libpinyin=, =ibus-m17n=, =ibus-table-others= (AUR)
+- fcitx5: =fcitx-im=, =fcitx5-chewing=, =fcitx5-chinese-addons=, =fcitx5-table-extra=, =fcitx5-table-other=
 - PipeWire: =pipewire=, =pipewire-alsa=, =pipewire-pulse=, =pipewire-jack=, =pavucontrol=, =helvum=
 - KDE Plasma: =plasma-desktop=, =kde-gtk-config=, =kscreen=, =kimtoy=, =powerdevil=, =bluedevil=, =plasma-nm=, =plasma-pa=, =spectacle=, =k3b=
