@@ -4,7 +4,7 @@
 
 - Yarn: [Briggs & Little - Regal 2-ply](https://briggsandlittle.com/product/regal/) in plum (col 58, lot 104)
 - Amount: 1 skein - 113 g/4 oz., 248 m/272 yd.
-- Needle size: 3.5 mm (US 4)
+- Needle size: 3.75 mm (US 5)
 - Pattern: 30 st. wide, k2p2 ribbing
 - Final size: 150 cm × 12 ± 2 cm
 
