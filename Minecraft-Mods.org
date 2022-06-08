@@ -1,0 +1,22 @@
+** Performance mods
+- [[https://www.curseforge.com/minecraft/mc-mods/sodium][Sodium]]: rendering performance
+- [[https://www.curseforge.com/minecraft/mc-mods/starlight/][Starlight]]: lighting performance
+- [[https://www.curseforge.com/minecraft/mc-mods/dashloader][DashLoader]]: speeds up loading via caching
+** Graphics mods
+- [[https://www.curseforge.com/minecraft/mc-mods/bobby][Bobby]]: further render distance from cache
+- [[https://www.curseforge.com/minecraft/mc-mods/clear-skies][Clear Skies]]: removes horizon banding
+- [[https://www.curseforge.com/minecraft/mc-mods/continuity][Continuity]]: connected textures
+- [[https://www.curseforge.com/minecraft/mc-mods/distant-horizons/][Distant Horizons]]: further render distance from simplified cache
+- [[https://www.curseforge.com/minecraft/mc-mods/lambdynamiclights][LambDynamicLights]]: dynamic lights
+- [[https://www.curseforge.com/minecraft/mc-mods/nofog/][NoFog]]: removes sky/water fogging
+** Utility mods
+- [[https://www.curseforge.com/minecraft/mc-mods/fabrishot][Fabrishot]]: extra large screenshots
+- [[https://www.curseforge.com/minecraft/mc-mods/minihud][MiniHUD]]: mini F3 heads-up display
+- [[https://www.curseforge.com/minecraft/mc-mods/ok-zoomer][Ok Zoomer]]: zooming
+- [[https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat][Simple Voice Chat]]: voice chat
+** Meta mods
+- [[https://www.curseforge.com/minecraft/mc-mods/fabric-api/][Fabric API]]: supports Fabric mods
+- [[https://www.curseforge.com/minecraft/mc-mods/indium][Indium]]: supports mods using Fabric Rendering API when using Sodium
+- [[https://www.curseforge.com/minecraft/mc-mods/cloth-config][Cloth Config API]]: supports mods with config screens
+- [[https://www.curseforge.com/minecraft/mc-mods/modmenu][Mod Menu]]: lists installed mods
+- [[https://www.curseforge.com/minecraft/mc-mods/malilib][MaLiLib]]: required library for MiniHUD
