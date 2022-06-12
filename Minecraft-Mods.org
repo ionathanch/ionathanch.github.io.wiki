@@ -3,12 +3,12 @@
 - [[https://www.curseforge.com/minecraft/mc-mods/starlight/][Starlight]]: lighting performance
 - [[https://www.curseforge.com/minecraft/mc-mods/dashloader][DashLoader]]: speeds up loading via caching
 ** Graphics mods
+- [[https://www.curseforge.com/minecraft/mc-mods/sodium-extra][Sodium Extra]]: removes smoke/bubble/splash particles, fog (requires Sodium)
 - [[https://www.curseforge.com/minecraft/mc-mods/bobby][Bobby]]: further render distance from cache
 - [[https://www.curseforge.com/minecraft/mc-mods/clear-skies][Clear Skies]]: removes horizon banding
 - [[https://www.curseforge.com/minecraft/mc-mods/continuity][Continuity]]: connected textures (requires Indium)
 - [[https://www.curseforge.com/minecraft/mc-mods/distant-horizons/][Distant Horizons]]: further render distance from simplified cache
 - [[https://www.curseforge.com/minecraft/mc-mods/lambdynamiclights][LambDynamicLights]]: dynamic lights
-- [[https://www.curseforge.com/minecraft/mc-mods/nofog/][NoFog]]: removes sky/water fogging (requires Cloth Config)
 ** Utility mods
 - [[https://www.curseforge.com/minecraft/mc-mods/fabrishot][Fabrishot]]: extra large screenshots (requires Cloth Config)
 - [[https://www.curseforge.com/minecraft/mc-mods/minihud][MiniHUD]]: mini F3 heads-up display (requires MaLiLib)
