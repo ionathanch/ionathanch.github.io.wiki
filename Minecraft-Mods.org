@@ -12,7 +12,7 @@
 ** Utility mods
 - [[https://www.curseforge.com/minecraft/mc-mods/fabrishot][Fabrishot]]: extra large screenshots (requires Cloth Config)
 - [[https://www.curseforge.com/minecraft/mc-mods/minihud][MiniHUD]]: mini F3 heads-up display (requires MaLiLib)
-- [[https://www.curseforge.com/minecraft/mc-mods/wi-zoom][WI Zoom]]: zooming
+- [[https://www.curseforge.com/minecraft/mc-mods/camera-utils][Camera Utils]]: zooming and detached camera
 - [[https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat][Simple Voice Chat]]: voice chat
 ** Meta mods
 - [[https://www.curseforge.com/minecraft/mc-mods/fabric-api/][Fabric API]]: supports Fabric mods
