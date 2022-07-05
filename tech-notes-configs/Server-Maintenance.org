@@ -251,9 +251,11 @@ $ RAILS_ENV=production bin/tootctl cache clear
 $ RAILS_ENV=production bundle exec rails db:migrate
 #+END_SRC
 
-*** Modifying locales
+*** Modifying locales and favicons
 
-Locales are located in ~config/locales~ and ~app/javascript/mastodon/locales~.
+Locales are located in ~config/locales~ and ~app/javascript/mastodon/locales~;
+favicons are located in ~public/favicon.ico~ and ~app/javascript/icons/favicon-{16x16,32x32,64x64}.png~.
+I think running the below will update ~app/javascript/~ for you.
 
 #+BEGIN_SRC sh
 $ RAILS_ENV=production bundle exec rails assets:clobber
