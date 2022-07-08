@@ -175,10 +175,18 @@ Create the following cron script at ~/etc/cron.hourly/borg-backup~ (~sudo chmod 
 
 #+BEGIN_SRC sh
 #!/bin/sh
-borg create --exclude-from <EXCLUDES PATH> <REPO PATH>::{now:%Y-%m-%dT%H:%M:%S} <SRC PATH>
+borg create --exclude-from <EXCLUDES PATH> <REPO PATH>::$(date +'%FT%T') <SRC PATH>
 #+END_SRC
 
-Use to make it executable and ~sudo borg list <REPO PATH>~ to check backups. See [[https://borgbackup.readthedocs.io/en/stable/usage/help.html#borg-help-patterns][here]] for exclusion patterns and [[https://borgbackup.readthedocs.io/en/stable/usage/help.html#borg-help-placeholders][here]] for backup name substitutions.
+Alternatively, add the following to crontab (note the escaped ~%~!):
+
+#+BEGIN_SRC sh
+@hourly borg create --exclude-from <EXCLUDES PATH> <REPO PATH>::$(date +'\%FT\%T') <SRC PATH>
+#+END_SRC
+
+Add ~-svp~ for stats, verbose output, and incremental progress.
+Use ~sudo borg list <REPO PATH>~ to check backups.
+See [[https://borgbackup.readthedocs.io/en/stable/usage/help.html#borg-help-patterns][here]] for exclusion patterns and [[https://borgbackup.readthedocs.io/en/stable/usage/help.html#borg-help-placeholders][here]] for backup name substitutions.
 
 *** Pruning
 
@@ -188,6 +196,12 @@ Create the following cron script at ~/etc/cron.daily/borg-prune~ (again, ~sudo c
 #!/bin/sh
 # keeps last 24 hourly backups, last 7 daily backups, last 2 weekly backups
 borg prune -H 24 -d 7 -w 2 <REPO PATH>
+#+END_SRC
+
+Alternatively, add the following to crontab:
+
+#+BEGIN_SRC sh
+@daily borg prune -H 24 -d 7 -w 2 <REPO PATH>
 #+END_SRC
 
 *** Restoring
