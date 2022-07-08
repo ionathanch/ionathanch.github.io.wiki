@@ -10,6 +10,7 @@
 | Renew SSL certificate            | ~sudo certbot renew~                                                                             |
 | Copy file via SSH                | ~scp <FILE PATH> <USER>@<REMOTE>:<DEST PATH>~                                                    |
 | Copy files, preserving all       | ~rsync -avP~                                                                                     |
+| Shrink journal logs              | ~sudo journalctl --vacuum-size=1G~                                                               |
 
 See [[https://certbot.eff.org/docs/using.html][more Certbot commands]] and [[https://github.com/ionathanch/sites-available/blob/master/README.md][NginX templates]].
 
