@@ -62,3 +62,9 @@ See [[https://www.digitalocean.com/community/tutorials/how-to-install-and-config
    smtpd_milters = inet:localhost:8892
    non_smtpd_milters = inet:localhost:8892
    #+END_SRC
+
+** rDNS with Hetzner
+
+[[tech-notes-configs/Hetzner rDNS.png]]
+
+The server IPv6 address can be found using =ip -6 addr show scope global=.
