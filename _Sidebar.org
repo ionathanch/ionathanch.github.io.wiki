@@ -5,6 +5,7 @@
 - [[Linux dotfiles and configs|linux-dotfiles-and-configs]]
 - [[Display managers|display-managers]]
 - [[Fixing a Linux boot|fixing-a-linux-boot]]
+- [[MTA with Postfix|mta-with-postfix]]
 
 *** Coding and Programming
 - [[Tips on developing Coq|tips-on-developing-coq]]
