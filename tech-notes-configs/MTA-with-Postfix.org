@@ -98,6 +98,7 @@ Configuration file =/etc/postfix/main.cf= can be checked with ~postfix check~, e
 mydomain                = domain.tld # mail system domain name
 myhostname              = domain.tld # mail system hostname; default for $myorigin and other parameters
 # mynetworks              = xxx.xxx.xxx.xxx [xxxx:xxxx:xxxx:xxxx::]/64 127.0.0.0/8 [::1]/128 [fe80::]/64
+# inet_interfaces         = loopback-only # don't accept incoming mail
 recipient_delimiter     = + # mail for user+postfix@domain.tld goes to user@domain.tld
 smtp_address_preference = ipv6 # prefer sending over IPv6 (make sure MX records and SPF include it!)
 ...
