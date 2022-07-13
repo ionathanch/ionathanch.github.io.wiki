@@ -1,14 +1,16 @@
+The examples below use ~domain.tld~ as the server domain, ~mail~ as an additional subdomain, and ~xxx.xxx.xxx.xxx~ and ~xxxx:xxxx:xxxx:xxxx::1~ as the IPv4 and IPv6 addresses. Other values meant to be substituted with real values are marked by ~{braces}~.
+
 ** DNS records
 
 | Type | Host                  | Value                                    |
 |------+-----------------------+------------------------------------------|
-| A    | mailv4                | xxx.xxx.xxx.xxx                          |
-| AAAA | mailv6                | xxxx:xxxx:xxxx:xxxx::1                   |
+| A    | mail                  | xxx.xxx.xxx.xxx                          |
+| AAAA | mail                  | xxxx:xxxx:xxxx:xxxx::1                   |
 | MX   | @                     | mailv4.domain.tld                        |
 | MX   | @                     | mailv6.domain.tld                        |
 | TXT  | @                     | v=spf1 mx ~all                           |
 | TXT  | _dmarc                | v=DMARC1; p=none; pct=100                |
-| TXT  | <selector>._domainkey | v=DKIM1; h=sha256; k=rsa; p=<public key> |
+| TXT  | {selector}._domainkey | v=DKIM1; h=sha256; k=rsa; p={public key} |
 
 - [[http://www.open-spf.org/SPF_Record_Syntax/][SPF]]: allow emails from addresses pointed at by domains in MX records
 - [[https://support.google.com/a/answer/10032169?hl=en][DMARC]]: do nothing for failed DMARC checks
@@ -20,7 +22,7 @@ See [[https://www.digitalocean.com/community/tutorials/how-to-install-and-config
 
 1. =apt install opendkim opendkim-tools=
 2. Add to ~/etc/opendkim.conf~:
-   #+BEGIN_SRC conf
+   #+BEGIN_SRC inputrc
    Socket                  inet:8892@localhost # uncomment
    AutoRestart             Yes
    AutoRestartRate         10/1h
@@ -33,7 +35,7 @@ See [[https://www.digitalocean.com/community/tutorials/how-to-install-and-config
    SigningTable            refile:/etc/opendkim/signing.table
    #+END_SRC
 3. Create ~/etc/opendkim/trusted.hosts~:
-   #+BEGIN_SRC
+   #+BEGIN_SRC 
    127.0.0.1
    localhost
    *.domain.tld
@@ -42,21 +44,21 @@ See [[https://www.digitalocean.com/community/tutorials/how-to-install-and-config
    #+END_SRC
 4. Create ~/etc/opendkim/signing.table~:
    #+BEGIN_SRC
-   *@domain.tld <selector>._domainkey.domain.tld
+   *@domain.tld {selector}._domainkey.domain.tld
    #+END_SRC
 5. Create ~/etc/opendkim/key.table~:
    #+BEGIN_SRC
-   <selector>._domainkey.domain.tld domain.tld:<selector>:/etc/opendkim/keys/<selector>.private
+   {selector}._domainkey.domain.tld domain.tld:{selector}:/etc/opendkim/keys/{selector}.private
    #+END_SRC
 6. Create ~/etc/opendkim/keys/~ and run:
-   #+BEGIN_SRC
-   $ opendkim-genkey -d domain.tld -s <selector>
-   $ chown opendkim:opendkim /etc/opendkim/keys/<selector>.private
-   $ opendkim-testkey -d domain.tld -s <selector> -vvv
+   #+BEGIN_SRC sh
+   $ opendkim-genkey -d domain.tld -s {selector}
+   $ chown opendkim:opendkim /etc/opendkim/keys/{selector}.private
+   $ opendkim-testkey -d domain.tld -s {selector} -vvv
    #+END_SRC
 7. Copy ~/etc/opendkim/keys/mail.txt~ to TXT record
 8. Add to ~/etc/postconf/main.cf~:
-   #+BEGIN_SRC
+   #+BEGIN_SRC ini
    milter_protocol = 2
    milter_default_action = accept
    smtpd_milters = inet:localhost:8892
@@ -68,3 +70,40 @@ See [[https://www.digitalocean.com/community/tutorials/how-to-install-and-config
 [[https://github.com/ionathanch/ionathanch/wiki/tech-notes-configs/Hetzner rDNS.png]]
 
 The server IPv6 address can be found using =ip -6 addr show scope global=.
+
+** TLS certificate with Certbot
+
+1. =certbot certonly --standalone -d mail.domain.tld= (webservers must not be up!)
+2. Set in ~/etc/postconf/main.cf~:
+   #+BEGIN_SRC ini
+   tls_random_source = dev:/dev/urandom
+   
+   smtpd_use_tls = yes
+   smtpd_tls_cert_file = /etc/letsencrypt/live/mail.domain.tld/fullchain.pem
+   smtpd_tls_key_file = /etc/letsencrypt/live/mail.domain.tld/privkey.pem
+   smtpd_tls_security_level = may
+   
+   smtp_use_tls = yes
+   smtpd_tls_cert_file = /etc/letsencrypt/live/mail.domain.tld/fullchain.pem
+   smtpd_tls_key_file = /etc/letsencrypt/live/mail.domain.tld/privkey.pem
+   smtp_tls_security_level = may
+   #+END_SRC
+
+** Postfix configuration
+
+Configuration file =/etc/postfix/main.cf= can be checked with ~postfix check~, edited with ~postconf -e {key}={value}~, and reloaded with ~postfix reload~. See [[http://www.postfix.org/postconf.5.html][Postfix Configuration Parameters]] for more.
+
+#+BEGIN_SRC ini
+...
+mydomain                = domain.tld # mail system domain name
+myhostname              = domain.tld # mail system hostname; default for $myorigin and other parameters
+# mynetworks              = xxx.xxx.xxx.xxx [xxxx:xxxx:xxxx:xxxx::]/64 127.0.0.0/8 [::1]/128 [fe80::]/64
+recipient_delimiter     = + # mail for user+postfix@domain.tld goes to user@domain.tld
+smtp_address_preference = ipv6 # prefer sending over IPv6 (make sure MX records and SPF include it!)
+...
+#+END_SRC
+
+Test mail can be sent using ~mailutils~ with ~mailx~, e.g.
+#+BEGIN_SRC
+mailx -a "From: Sender Name <sender@domain.tld>" -s "Subject Line" "Recipient Name <recipient@domain.tld>"
+#+END_SRC
