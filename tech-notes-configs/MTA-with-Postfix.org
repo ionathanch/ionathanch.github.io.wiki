@@ -21,7 +21,7 @@ See [[https://www.digitalocean.com/community/tutorials/how-to-install-and-config
 1. =apt install opendkim opendkim-tools=
 2. Add to ~/etc/opendkim.conf~:
    #+BEGIN_SRC conf
-   Socket                  inet:8891@localhost # uncomment
+   Socket                  inet:8892@localhost # uncomment
    AutoRestart             Yes
    AutoRestartRate         10/1h
    Canonicalization        relaxed/simple
