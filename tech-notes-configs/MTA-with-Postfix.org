@@ -107,3 +107,5 @@ Test mail can be sent using ~mailutils~ with ~mailx~, e.g.
 #+BEGIN_SRC
 mailx -a "From: Sender Name <sender@domain.tld>" -s "Subject Line" "Recipient Name <recipient@domain.tld>"
 #+END_SRC
+
+Remember to allow port 25 through the firewall with =ufw allow Postfix=! Configuration file ~/etc/postfix/master.cf~ can be edited to use ports 465 (Postfix SMTPS) and 587 (Postfix Submission). Use =postfix status= to get the PID and check ports in use with =netstat -tnlp | grep {PID}=.
