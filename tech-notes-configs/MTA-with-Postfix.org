@@ -67,7 +67,7 @@ See [[https://www.digitalocean.com/community/tutorials/how-to-install-and-config
 
 ** rDNS with Hetzner
 
-[[https://github.com/ionathanch/ionathanch/wiki/tech-notes-configs/Hetzner rDNS.png]]
+[[https://github.com/ionathanch/ionathanch/wiki/tech-notes-configs/hetzner-rdns.png]]
 
 The server IPv6 address can be found using =ip -6 addr show scope global=.
 
