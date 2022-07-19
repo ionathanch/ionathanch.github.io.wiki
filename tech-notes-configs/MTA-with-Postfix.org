@@ -99,10 +99,29 @@ mydomain                = domain.tld # mail system domain name
 myhostname              = domain.tld # mail system hostname; default for $myorigin and other parameters
 # mynetworks              = xxx.xxx.xxx.xxx [xxxx:xxxx:xxxx:xxxx::]/64 127.0.0.0/8 [::1]/128 [fe80::]/64
 # inet_interfaces         = loopback-only # don't accept incoming mail
+# inet_protocols          = all # accept from ipv4 and ipv6
+mailbox_size_limit      = 0 # no limit
 recipient_delimiter     = + # mail for user+postfix@domain.tld goes to user@domain.tld
 smtp_address_preference = ipv6 # prefer sending over IPv6 (make sure MX records and SPF include it!)
 alias_map               = hash:/etc/aliases
 virtual_alias_map       = hash:/etc/postfix/virtual
+
+# reject if no A record, rDNS, MX record, or malformed domain
+smtpd_sender_restrictions =
+  permit_mynetworks
+  permit_sasl_authenticated
+  reject_unknown_client_hostname
+  reject_unknown_reverse_client_hostname
+  reject_unknown_sender_domain
+  reject_non_fqdn_sender
+# reject if hostname from HELO/EHLO is missing or wrong
+smtpd_helo_required = yes
+smtpd_helo_restrictions =
+  permit_mynetworks
+  permit_sasl_authenticated
+  reject_invalid_helo_hostname
+  reject_non_fqdn_helo_hostname
+  reject_unknown_helo_hostname
 ...
 #+END_SRC
 
