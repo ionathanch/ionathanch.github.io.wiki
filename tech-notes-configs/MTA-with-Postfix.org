@@ -71,24 +71,6 @@ See [[https://www.digitalocean.com/community/tutorials/how-to-install-and-config
 
 The server IPv6 address can be found using =ip -6 addr show scope global=.
 
-** TLS certificate with Certbot
-
-1. =certbot certonly --standalone -d mail.domain.tld= (webservers must not be up!)
-2. Set in ~/etc/postconf/main.cf~:
-   #+BEGIN_SRC ini
-   tls_random_source = dev:/dev/urandom
-   
-   smtpd_use_tls = yes
-   smtpd_tls_cert_file = /etc/letsencrypt/live/mail.domain.tld/fullchain.pem
-   smtpd_tls_key_file = /etc/letsencrypt/live/mail.domain.tld/privkey.pem
-   smtpd_tls_security_level = may
-   
-   smtp_use_tls = yes
-   smtpd_tls_cert_file = /etc/letsencrypt/live/mail.domain.tld/fullchain.pem
-   smtpd_tls_key_file = /etc/letsencrypt/live/mail.domain.tld/privkey.pem
-   smtp_tls_security_level = may
-   #+END_SRC
-
 ** Postfix configuration
 
 Configuration file =/etc/postfix/main.cf= can be checked with ~postfix check~, edited with ~postconf -e {key}={value}~, and reloaded with ~postfix reload~. See [[http://www.postfix.org/postconf.5.html][Postfix Configuration Parameters]] for more.
@@ -130,6 +112,49 @@ Test mail can be sent using ~mailutils~ with ~mailx~, e.g.
 mailx -a "From: Sender Name <sender@domain.tld>" -s "Subject Line" "Recipient Name <recipient@domain.tld>"
 #+END_SRC
 
-(Virtual) aliases can be updated using ~postmap /etc/postfix/virtual~ and ~postalias /etc/aliases~.
+(Virtual) aliases can be updated using ~postmap /etc/postfix/virtual~ and ~postalias /etc/aliases~. See [[http://www.postfix.org/virtual.5.html][virtual(5)]] and [[http://www.postfix.org/aliases.5.html][aliases(5)]] syntax.
 
-Remember to allow port 25 through the firewall with =ufw allow Postfix=; Hetzner has their own firewall too! Configuration file ~/etc/postfix/master.cf~ can be edited to use ports 465 (Postfix SMTPS) and 587 (Postfix Submission). Use =postfix status= to get the PID and check ports in use with =netstat -tnlp | grep {PID}=.
+** Ports and firewalls
+
+Configuration file =/etc/postfix/master.cf= needs to have SMTPS and submission uncommented out to use ports 485 and 587.
+
+#+BEGIN_SRC sh
+...
+submission inet n       -       y       -       -       smtpd
+  # plus a bunch of -o options
+smtps     inet  n       -       y       -       -       smtpd
+  # plus a bunch of -o options
+...
+#+END_SRC
+
+*** Hetzner
+- Outbound ports 25 and 465 are blocked by default; request unblocking them through [[https://console.hetzner.cloud/limits][Limits]].
+- Inbound ports need to be allowed through the firewall at ~https://console.hetzner.cloud/projects/{project}/firewalls/{server}/rules~.
+
+*** UFW
+#+BEGIN_SRC sh
+$ ufw allow Postfix              # port 25
+$ ufw allow "Postfix SMTPS"      # port 465
+$ ufw allow "Postfix Submission" # port 587
+$ ufw status verbose             # check that ports are allowed
+$ postfix status                 # get the Postfix process {PID}
+$ netstat -tnlp | grep {PID}     # check that Postfix is actually listening on the ports
+#+END_SRC
+
+** TLS certificate with Certbot
+
+1. =certbot certonly --standalone -d mail.domain.tld= (webservers must not be up!)
+2. Set in ~/etc/postconf/main.cf~:
+   #+BEGIN_SRC ini
+   tls_random_source = dev:/dev/urandom
+   
+   smtpd_use_tls = yes
+   smtpd_tls_cert_file = /etc/letsencrypt/live/mail.domain.tld/fullchain.pem
+   smtpd_tls_key_file = /etc/letsencrypt/live/mail.domain.tld/privkey.pem
+   smtpd_tls_security_level = may
+   
+   smtp_use_tls = yes
+   smtpd_tls_cert_file = /etc/letsencrypt/live/mail.domain.tld/fullchain.pem
+   smtpd_tls_key_file = /etc/letsencrypt/live/mail.domain.tld/privkey.pem
+   smtp_tls_security_level = may
+   #+END_SRC
