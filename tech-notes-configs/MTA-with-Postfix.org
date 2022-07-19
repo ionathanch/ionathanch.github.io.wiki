@@ -132,4 +132,4 @@ mailx -a "From: Sender Name <sender@domain.tld>" -s "Subject Line" "Recipient Na
 
 (Virtual) aliases can be updated using ~postmap /etc/postfix/virtual~ and ~postalias /etc/aliases~.
 
-Remember to allow port 25 through the firewall with =ufw allow Postfix=! Configuration file ~/etc/postfix/master.cf~ can be edited to use ports 465 (Postfix SMTPS) and 587 (Postfix Submission). Use =postfix status= to get the PID and check ports in use with =netstat -tnlp | grep {PID}=.
+Remember to allow port 25 through the firewall with =ufw allow Postfix=; Hetzner has their own firewall too! Configuration file ~/etc/postfix/master.cf~ can be edited to use ports 465 (Postfix SMTPS) and 587 (Postfix Submission). Use =postfix status= to get the PID and check ports in use with =netstat -tnlp | grep {PID}=.
