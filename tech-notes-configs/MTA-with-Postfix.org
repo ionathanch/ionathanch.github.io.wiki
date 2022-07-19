@@ -6,8 +6,7 @@ The examples below use ~domain.tld~ as the server domain, ~mail~ as an additiona
 |------+-----------------------+------------------------------------------|
 | A    | mail                  | xxx.xxx.xxx.xxx                          |
 | AAAA | mail                  | xxxx:xxxx:xxxx:xxxx::1                   |
-| MX   | @                     | mailv4.domain.tld                        |
-| MX   | @                     | mailv6.domain.tld                        |
+| MX   | @                     | mail.domain.tld                          |
 | TXT  | @                     | v=spf1 mx ~all                           |
 | TXT  | _dmarc                | v=DMARC1; p=none; pct=100                |
 | TXT  | {selector}._domainkey | v=DKIM1; h=sha256; k=rsa; p={public key} |
