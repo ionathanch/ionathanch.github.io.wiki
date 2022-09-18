@@ -36,7 +36,7 @@ These can be entered in Emacs using `\◌`, replacing the hole with the bolded, 
 
 ## Cedille navigation mode (Emacs)
 
-`M-x` toggles Cedille navigation mode.
+`M-s` toggles Cedille navigation mode.
 See [cedille-main-info](https://github.com/cedille/cedille.github.io/blob/master/info/cedille-info-main.info) for more commands and detailed explanations.
 
 | Command | Effect |
