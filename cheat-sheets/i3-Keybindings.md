@@ -1,25 +1,25 @@
-These are all prefixed with =$mod=.
+These are all prefixed with `$mod`.
 
 Notation:
-- *Bold uppercase*: Shift
-- =^=: Ctrl
-- =#=: naturals
-- =*=: custom keybindings
+- **Bold uppercase**: Shift
+- `^`: Ctrl
+- `#`: naturals
+- `*`: custom keybindings
 
-** Basics
+## Basics
 
 | Effect            | Command |
-|-------------------+---------|
+|-------------------|---------|
 | Terminal          | ⏎       |
-| Reload i3 configs | *C*     |
-| Restart i3        | *R*     |
+| Reload i3 configs | **C**   |
+| Restart i3        | **R**   |
 | Lock screen       | 9       |
 | System mode       | 0       |
 
-** Windowing
+## Windowing
 
 | Effect          | Command |
-|-----------------+---------|
+|-----------------|---------|
 | Close           | q*      |
 | Tile down       | v       |
 | Tile right      | h       |
@@ -30,30 +30,30 @@ Notation:
 | Fullscreen      | f       |
 | Cycle workspace | b       |
 | Workspace #     | #       |
-| Move to #       | *#*     |
+| Move to #       | **#**   |
 | Focus parent    | a       |
 | Focus left      | ←       |
 | Focus down      | ↓       |
 | Focus up        | ↑       |
 | Focus right     | →       |
 | Focus float     | ␣       |
-| Move left       | *⇐*     |
-| Move down       | *⇓*     |
-| Move up         | *⇑*     |
-| Move right      | *⇒*     |
-| Move workspace  | *B*     |
-| Move scratchpad | *_*     |
+| Move left       | **⇐**   |
+| Move down       | **⇓**   |
+| Move up         | **⇑**   |
+| Move right      | **⇒**   |
+| Move workspace  | **B**   |
+| Move scratchpad | **_**   |
 | Show scratchpad | -       |
 
-** Applications
+## Applications
 
 | Application    | Command |
-|----------------+---------|
+|----------------|---------|
 | Launcher       | d       |
 | Menu           | z       |
 | Audio          | ^m      |
 | Capture area   | ⎙       |
-| Capture window | *⎙*     |
+| Capture window | **⎙**   |
 | Browser        | f2      |
 | File manager   | f3      |
 | Music          | f5      |
