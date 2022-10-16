@@ -9,7 +9,6 @@
 - [[Tips on developing Coq|tips-on-developing-coq]]
 - [[Fixing a Linux boot|fixing-a-linux-boot]]
 - [[Display managers|display-managers]]
-- [[LaTeX fixes for arXiv|latex-fixes-for-arxiv]]
 - [[Miscellaneous|miscellaneous]]
 
 ### Cheat Sheets
