@@ -3,12 +3,12 @@
 ### Tech Notes and Configs
 - [[Server maintenance|server-maintenance]]
 - [[Linux dotfiles and configs|linux-dotfiles-and-configs]]
-- [[Display managers|display-managers]]
-- [[Fixing a Linux boot|fixing-a-linux-boot]]
 - [[MTA with Postfix|mta-with-postfix]]
 
-### Coding and Programming
+### Guides and Tutorials
 - [[Tips on developing Coq|tips-on-developing-coq]]
+- [[Fixing a Linux boot|fixing-a-linux-boot]]
+- [[Display managers|display-managers]]
 - [[LaTeX fixes for arXiv|latex-fixes-for-arxiv]]
 - [[Miscellaneous|miscellaneous]]
 
