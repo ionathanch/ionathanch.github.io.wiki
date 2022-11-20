@@ -68,6 +68,32 @@ To     Action    From
 4. [ /Local/ ] Copy public SSH key: ~ssh-copy-id <USER>@<REMOTE>~
 5. [ /Remote/ ] Disable password login: ~PasswordAuthentication no~
 
+** Resizing a filesystem
+
+#+BEGIN_SRC sh
+$ lsblk                     # find mounted file system
+NAME MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+...
+sdb    XX:XX  0   XXG  0 disk /mnt/YYY
+$ umount /dev/sdb           # unmount file system
+$ e2fsck -f /dev/sdb        # check file system
+e2fsck 1.45.5 (07-Jan-2020)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/dev/sdb: XX/XX files (XX% non-contiguous), XX/XX blocks
+$ resize2fs /dev/sdb        # resize file system
+resize2fs 1.45.5 (07-Jan-2020)
+Resizing the filesystem on /dev/sdb to XX (4k) blocks.
+The filesystem on /dev/sdb is now XX (4k) blocks long.
+$ lsblk /dev/sdb            # verify new size of file system
+NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+sdb   XX:XX   0  XXG  0 disk 
+$ mount /dev/sdb /mnt/YY    # remount file system
+#+END_SRC
+
 ** Hetzner storage box access
 
 *** SSH, SCP, rsync, SFTP
