@@ -18,6 +18,7 @@
 
 ### Lists
 - [[Packing checklist|packing-checklist]]
+- [[Error diffusion dither kernels|error-diffusion-dither-kernels]]
 - [[Hyperlink blues|hyperlink-blues]]
 - [[Minecraft mods|minecraft-mods]]
 - [[Excerpts from the Unicode Standard, Version 14.0|Excerpts-from-the-Unicode-Standard,-Version-14.0]]
