@@ -24,4 +24,5 @@
 - [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu): lists installed mods
 - [Indium](https://www.curseforge.com/minecraft/mc-mods/indium): supports mods using Fabric Rendering API when using Sodium
 - [Cloth Config API](https://www.curseforge.com/minecraft/mc-mods/cloth-config): supports mods with config screens
+- [Reese's Sodium Options](https://www.curseforge.com/minecraft/mc-mods/reeses-sodium-options): better UI for Sodium settings (requires Sodium)
 - [MaLiLib](https://www.curseforge.com/minecraft/mc-mods/malilib): required library for MiniHUD
