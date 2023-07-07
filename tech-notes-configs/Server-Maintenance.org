@@ -281,8 +281,8 @@ Use ~RAILS_ENV=production bundle exec rails --tasks~ to show commands.
 
 *** Updating
 
-* Ruby may need to be upgraded via `rbenv`
-* Node may need to be updated in `/etc/apt/sources.list.d/nodesource.list` and upgraded via `apt`
+- Ruby may need to be upgraded via `rbenv`
+- Node may need to be updated in `/etc/apt/sources.list.d/nodesource.list` and upgraded via `apt`
 
 #+BEGIN_SRC sh
 $ git pull && git merge master origin/main
