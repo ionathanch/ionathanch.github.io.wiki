@@ -286,7 +286,7 @@ Use ~RAILS_ENV=production bundle exec rails --tasks~ to show commands.
 
 #+BEGIN_SRC sh
 $ git pull && git merge master origin/main
-$ bundle install && yarn install
+$ bundle install && yarn install --frozen-lockfile
 $ RAILS_ENV=production SKIP_POST_DEPLOYMENT_MIGRATIONS=true bundle exec rails db:migrate
 $ RAILS_ENV=production bundle exec rails assets:precompile
 $ systemctl reload mastodon-web
