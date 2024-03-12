@@ -15,6 +15,7 @@
 - [[Arch package managers|arch-package-managers]]
 - [[i3 keybindings|i3-keybindings]]
 - [[Cedille|cedille]]
+- [[MathML|mathml]]
 
 ### Lists
 - [[Packing checklist|packing-checklist]]
