@@ -1,3 +1,3 @@
 <!-- [[ionchypedia.svg]] -->
 
-[[ionchypedia-left.svg]]
+<!-- [[ionchypedia-left.svg]] -->
