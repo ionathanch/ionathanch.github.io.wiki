@@ -143,7 +143,7 @@ $ netstat -tnlp | grep {PID}     # check that Postfix is actually listening on t
 ** TLS certificate with Certbot
 
 1. =certbot certonly --standalone -d mail.domain.tld= (webservers must not be up!)
-2. Set in ~/etc/postconf/main.cf~:
+2. Set in ~/etc/postfix/main.cf~:
    #+BEGIN_SRC ini
    tls_random_source = dev:/dev/urandom
    
