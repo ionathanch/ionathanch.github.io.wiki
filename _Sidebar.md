@@ -1,13 +1,11 @@
 ### [[Home|home]]
 
-### Tech Notes and Configs
+### Tech Notes and Guides
 - [[Server maintenance|server-maintenance]]
 - [[MTA with Postfix|mta-with-postfix]]
-
-### Guides and Tutorials
-- [[Tips on developing Coq|tips-on-developing-coq]]
 - [[Fixing a Linux boot|fixing-a-linux-boot]]
 - [[Display managers|display-managers]]
+- [[Tips on developing Coq|tips-on-developing-coq]]
 - [[Miscellaneous|miscellaneous]]
 
 ### Cheat Sheets
