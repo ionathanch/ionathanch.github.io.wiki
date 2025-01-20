@@ -18,6 +18,16 @@ From https://unix.stackexchange.com/a/277488:
    ```
 3. Add `xbindkeys` to `.zprofile` and run `source .zprofile`
 
+## Enabling closed-source VSCode extensions
+Set the following in `/usr/lib/code/product.json`:
+
+```json
+"extensionsGallery": {
+  "serviceUrl": "https://marketplace.visualstudio.com/_apis/public/gallery/",
+  "itemUrl": "https://marketplace.visualstudio.com/items/"
+}
+```
+
 ## Troubleshooting LaTeX for arXiv
 
 See also [Considerations for TeX Submissions](https://export.arxiv.org/help/submit_tex) and [Common Mistakes](https://arxiv.org/help/faq/mistakes).
