@@ -2,7 +2,6 @@
 
 | Task                             | Command                                                                                          |
 |----------------------------------+--------------------------------------------------------------------------------------------------|
-| Update DDNS record (Namecheap)   | ~curl "https://dynamicdns.park-your-domain.com/update?host=@&domain=<DOMAIN>&password=<PASSWD>"​~ |
 | Enable available site (NginX)    | ~sudo ln -s /etc/nginx/sites-available/<CONFIG> /etc/nginx/sites-enabled/<CONFIG>~               |
 | Reload/restart NginX             | ~sudo systemctl reload/restart nginx~                                                            |
 | List SSL certificates            | ~sudo certbot certificates~                                                                      |
