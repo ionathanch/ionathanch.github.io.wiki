@@ -22,5 +22,6 @@
 - [[Minecraft mods|minecraft-mods]]
 - [[Excerpts from the Unicode Standard, Version 14.0|Excerpts-from-the-Unicode-Standard,-Version-14.0]]
 
-### Uncategorized
+### Arts & Crafts
+- [[Film photorolls|film-photorolls]]
 - [[Knitwork|knitwork]]
