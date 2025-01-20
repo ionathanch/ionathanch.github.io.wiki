@@ -15,13 +15,15 @@
 - [[MathML|mathml]]
 - [[Vim and Emacs|vim-and-emacs]]
 
-### Lists
-- [[Packing checklist|packing-checklist]]
+### Lists (others' stuff)
+
 - [[Error diffusion dither kernels|error-diffusion-dither-kernels]]
 - [[Hyperlink blues|hyperlink-blues]]
 - [[Minecraft mods|minecraft-mods]]
 - [[Excerpts from the Unicode Standard, Version 14.0|Excerpts-from-the-Unicode-Standard,-Version-14.0]]
 
-### Arts & Crafts
+### Lists (my stuff)
 - [[Film photorolls|film-photorolls]]
 - [[Knitwork|knitwork]]
+- [[Coffee|coffee]]
+- [[Packing checklist|packing-checklist]]
