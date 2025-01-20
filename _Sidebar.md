@@ -2,7 +2,6 @@
 
 ### Tech Notes and Configs
 - [[Server maintenance|server-maintenance]]
-- [[Linux dotfiles and configs|linux-dotfiles-and-configs]]
 - [[MTA with Postfix|mta-with-postfix]]
 
 ### Guides and Tutorials
@@ -16,6 +15,7 @@
 - [[i3 keybindings|i3-keybindings]]
 - [[Cedille|cedille]]
 - [[MathML|mathml]]
+- [[Vim and Emacs|vim-and-emacs]]
 
 ### Lists
 - [[Packing checklist|packing-checklist]]
