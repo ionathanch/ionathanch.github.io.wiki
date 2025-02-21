@@ -1,6 +1,9 @@
 
 | roll | number | date       | film                        | camera                | lab                    | albums |
 | ---- | ------ | ---------- | --------------------------- | --------------------- | ---------------------- | ------ |
+| 20   | 2288   | 2025-02-07 | Street Candy Psychedelic    | Minolta Hi-Matic AF2  | PhotoLounge            | [https://flic.kr/s/aHBqjC33k2](https://flic.kr/s/aHBqjC33k2) |
+| 19   | 2286   | 2025-02-07 | Street Candy Street Savvy   | Minolta Hi-Matic AF2  | PhotoLounge            |  |
+| 18   | 2287   | 2025-02-07 | Flic Flim Elektra 100       | Minolta Hi-Matic AF2  | PhotoLounge            | [https://flic.kr/s/aHBqjC1STK](https://flic.kr/s/aHBqjC1STK) |
 | 17   | 6155   | 2024-12-17 | Kodak ProImage 100          | Minolta Hi-Matic AF2  | PhotoLounge            | [https://flic.kr/s/aHBqjBVpFS](https://flic.kr/s/aHBqjBVpFS) |
 | 16   | 2909   | 2024-11-05 | Kodak ColorPlus 200         | Minolta Hi-Matic AF2  | PhotoLounge            | [https://flic.kr/s/aHBqjBQGDn](https://flic.kr/s/aHBqjBQGDn) |
 | 15   | 1729   | 2024-10-23 | Kodak Gold 200              | Minolta Hi-Matic AF2  | PhotoLounge            | [https://flic.kr/s/aHBqjBPje1](https://flic.kr/s/aHBqjBPje1) |
