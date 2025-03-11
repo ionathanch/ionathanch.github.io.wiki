@@ -7,13 +7,25 @@ _These instructions are for fixing the Manjaro boot of a Windows–Manjaro dual 
 4. Reboot into Manjaro on the USB drive and connect to the internet.
 5. Open a terminal and run `manjaro-chroot -a` to automatically mount the Manjaro partition and EFI boot partition.
 
-## Step 1: Do you have a Kernel?
-1. Check `/boot` for a `vmlinuz-*` file. If found, skip to Step 2.
+## Step 1: Can you run Pacman?
+1. Try running `pacman`. If it works, skip to the next step.
+2. Otherwise, get a [statically-compiled `pacman`](https://aur.archlinux.org/packages/pacman-static):
+   ```sh
+   curl https://pkgbuild.com/~morganamilo/pacman-static/x86_64/bin/pacman-static -o pacman-static
+   chmod +x pacman-static
+   ```
+3. If `curl` could not resolve host, copy `/etc/resolv.conf` from the ISO image to the mounted partition.
+4. If `pacman` errored loading shared libraries `libicu*.so`, install `./pacman-static -Syu icu`.
+
+## Step 2: Do you have a Kernel?
+1. Check `/boot` for a `vmlinuz-*` file. If found, skip to 3.
 2. Install a Linux kernel with `pacman -Syu linux`.
   [kernel.org](http://kernel.org) lists the available kernels;
   since this is Manjaro, I picked the latest stable.
+3. If `initramfs` had failed to be built correctly after a kernel update,
+   run `mkinitcpio -p linux*` with kernel version from `/boot`.
 
-## Step 2: Reinstall rEFInd
+## Step 4: Reinstall rEFInd
 1. Backup and remove old rEFInd files at `/boot/efi/EFI/refind/`.
 2. Run `pacman -Syu refind` and `refind-install` to reinstall rEFInd.
 3. If a new `/boot/refind_linux.conf` file is generated, it will be incorrect, because the installation is being run from a live boot.
